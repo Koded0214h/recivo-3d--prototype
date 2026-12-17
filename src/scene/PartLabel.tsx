@@ -1,15 +1,13 @@
 import { useFrame } from "@react-three/fiber";
 import { useMemo, type RefObject } from "react";
 import { Vector3 } from "three";
-import type { Interaction, Part } from "../trades/types";
+import type { Part } from "../trades/types";
 import { HOLD_MS } from "./Part";
 
-const GESTURE = { tap: "Tap", tap_hold: "Hold", drag: "Drag" };
+type LabelProps = { ref: RefObject<HTMLDivElement | null>; text: string; holding: boolean };
 
-type LabelProps = { ref: RefObject<HTMLDivElement | null>; part: Part; step: Interaction; holding: boolean };
-
-/** Page element that floats over the part to use next. LabelTracker keeps it in place. */
-export function PartLabel({ ref, part, step, holding }: LabelProps) {
+/** Page element that floats over a part. LabelTracker keeps it in place. */
+export function PartLabel({ ref, text, holding }: LabelProps) {
   return (
     <div
       ref={ref}
@@ -22,9 +20,7 @@ export function PartLabel({ ref, part, step, holding }: LabelProps) {
           style={{ animation: `hold-fill ${HOLD_MS}ms linear` }}
         />
       )}
-      <span className="relative">
-        {GESTURE[step.type]}: {part.label.toLowerCase()}
-      </span>
+      <span className="relative">{text}</span>
     </div>
   );
 }

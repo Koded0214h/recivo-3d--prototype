@@ -3,15 +3,14 @@ import { useMemo } from "react";
 import { CatmullRomCurve3, Vector3 } from "three";
 import type { Part, Shape, Vec3 } from "../trades/types";
 import { ACCENT, FAULT } from "./colors";
+import { ModelPiece } from "./Model";
 
 const OUTLINE_PX = 3;
 
-/**
- * Draws one part. This is the only file that knows parts are plain shapes, so
- * it's the one to change when real models arrive: look up the model's object
- * by `part.id` and return that instead.
- */
+/** Draws one part: the real piece if its trade has a model, a plain shape if not. */
 export function PartShape({ part, active, ghost }: { part: Part; active?: boolean; ghost?: boolean }) {
+  if (part.shape.kind === "model") return <ModelPiece part={part} active={active} ghost={ghost} />;
+
   const opacity = ghost ? 0.3 : (part.opacity ?? 1);
   const material = (
     <>
@@ -32,7 +31,7 @@ export function PartShape({ part, active, ghost }: { part: Part; active?: boolea
 
 type MeshProps = { castShadow: boolean; material: React.ReactNode };
 
-function ShapeMesh({ shape, castShadow, material }: MeshProps & { shape: Shape }) {
+function ShapeMesh({ shape, castShadow, material }: MeshProps & { shape: Exclude<Shape, { kind: "model" }> }) {
   const shadow = { castShadow, receiveShadow: castShadow };
   switch (shape.kind) {
     case "box":

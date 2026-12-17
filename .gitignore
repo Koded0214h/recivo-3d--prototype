@@ -4,3 +4,5 @@ dist
 *.local
 *.log
 *.blend1
+__pycache__
+blender/build

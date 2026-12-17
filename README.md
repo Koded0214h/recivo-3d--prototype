@@ -3,7 +3,8 @@
 Practise repair jobs in 3D: find the fault, take out the bad part, fit a new one.
 Jobs so far: a leaking kitchen sink, a damaged roof sheet, and a phone that won't power on.
 
-This is the base build. Parts are plain shapes drawn in code. There are no 3D models yet.
+Plumbing has a full 3D model: every pipe, nut, washer and screw is its own piece, and "Take it apart" spreads them out.
+Roofing and phone repair still use plain shapes drawn in code.
 
 ## Run it
 
@@ -12,6 +13,7 @@ npm install
 npm run dev     # local site
 npm test        # fix logic and job data
 npm run build   # type check and production build
+npm run models  # rebuild the 3D model (needs Blender 4.2)
 ```
 
 ## Where things are
@@ -21,6 +23,8 @@ npm run build   # type check and production build
 | `src/trades/` | One file per job: its parts, steps and text |
 | `src/fix/fixReducer.ts` | Runs the steps in order, and works out where each part is |
 | `src/scene/` | The 3D stage, and tap / hold / drag on parts |
+| `src/scene/Kitchen.tsx` | The rest of the kitchen, built in code |
+| `blender/` | Scripts that build the 3D model, piece by piece |
 | `src/pages/` | Home and the job page |
 | `src/styles.css` | All colours and the font |
 
@@ -30,9 +34,13 @@ npm run build   # type check and production build
 2. Add it to the list in `src/trades/index.ts`.
 3. Add a small drawing for its card in `src/pages/Home.tsx`.
 
-## Add real models later
+## 3D models
 
-Only `src/scene/PartShape.tsx` knows that parts are plain shapes.
-Name each object in Blender after its part id (`shutoff_valve`, `new_trap`, `back_cover`), export a GLB,
-and have `PartShape` return the object with that name. Steps and fix logic stay the same.
-Each object's origin should sit where the part's `position` is.
+`blender/plumbing.py` builds the sink. `npm run models` runs it and writes `public/models/sink.glb` and
+`src/trades/plumbing.pieces.json` (names, positions, descriptions). Don't edit the JSON by hand.
+It also saves `blender/build/sink.blend`, which isn't committed, so you can open the sink in Blender.
+
+Each object in the model is named after its part id in the trade file (`slip_nut_1`, `j_bend`). To give another
+job a model, write a script like `plumbing.py`, then set `model` on the trade and use `shape: { kind: "model" }`.
+
+Lighting comes from `public/hdr/interior.exr`, by Greg Zaal (Poly Haven), CC0.

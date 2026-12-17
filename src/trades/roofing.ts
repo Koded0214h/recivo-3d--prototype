@@ -21,8 +21,7 @@ export const roofing: Trade = {
   job: "Damaged roof sheet",
   complaint: "Rain comes into the room through the roof.",
   fixed: "Roof fixed. The room stays dry.",
-  camera: [2.2, 3.9, 6.2],
-  lookAt: [0.1, 0.95, 0.5],
+  view: { from: [2.2, 3.9, 6.2], at: [0.1, 0.95, 0.5] },
   parts: [
     {
       id: "house",

@@ -7,19 +7,19 @@ const at = (done: number): FixState => ({ done, feedback: null });
 
 describe("fixReducer", () => {
   it("advances on the right part and gesture", () => {
-    const next = fixReducer(plumbing, at(0), { type: "act", gesture: "tap", part: "trap" });
+    const next = fixReducer(plumbing, at(0), { type: "act", gesture: "tap", part: "j_bend" });
     expect(next.done).toBe(1);
     expect(next.feedback?.kind).toBe("good");
   });
 
   it("hints, without advancing, on the wrong part", () => {
-    const next = fixReducer(plumbing, at(0), { type: "act", gesture: "tap", part: "basin" });
+    const next = fixReducer(plumbing, at(0), { type: "act", gesture: "tap", part: "wall" });
     expect(next.done).toBe(0);
-    expect(next.feedback).toMatchObject({ kind: "hint", text: expect.stringContaining("basin") });
+    expect(next.feedback).toMatchObject({ kind: "hint", text: expect.stringContaining("tiled wall") });
   });
 
   it("asks for a hold when a hold part is only tapped", () => {
-    const next = fixReducer(plumbing, at(1), { type: "act", gesture: "tap", part: "shutoff_valve" });
+    const next = fixReducer(plumbing, at(1), { type: "act", gesture: "tap", part: "hot_handle" });
     expect(next.done).toBe(1);
     expect(next.feedback?.text).toMatch(/hold/i);
   });
@@ -37,15 +37,23 @@ describe("fixReducer", () => {
 
 describe("partStates", () => {
   it("swaps the old trap for the new one", () => {
-    const home = partStates(plumbing, 0).trap.position;
-    const after = partStates(plumbing, 4);
-    expect(after.new_trap.position).toEqual(home);
-    expect(after.trap.position).not.toEqual(home);
+    const home = partStates(plumbing, 0).j_bend.position;
+    const after = partStates(plumbing, 8);
+    expect(after.new_j_bend.position).toEqual(home);
+    expect(after.j_bend.position).not.toEqual(home);
+  });
+
+  it("ends with every nut and valve back where it started", () => {
+    const start = partStates(plumbing, 0);
+    const end = partStates(plumbing, 12);
+    for (const id of ["slip_nut_1", "slip_nut_2", "washer_1", "washer_2", "hot_handle", "cold_handle"]) {
+      expect(end[id]).toEqual(start[id]);
+    }
   });
 
   it("shows and hides parts", () => {
-    expect(partStates(plumbing, 0)).toMatchObject({ drips: { visible: true }, water: { visible: false } });
-    expect(partStates(plumbing, 6)).toMatchObject({ drips: { visible: false }, water: { visible: true } });
+    expect(partStates(plumbing, 0)).toMatchObject({ drip_1: { visible: true }, stream: { visible: false } });
+    expect(partStates(plumbing, 13)).toMatchObject({ drip_1: { visible: false }, stream: { visible: true } });
   });
 });
 
@@ -63,7 +71,7 @@ describe.each(trades)("$name config", (trade) => {
         ...Object.keys(s.moves ?? {}),
       ];
       for (const id of used) expect(ids).toContain(id);
-      expect(Boolean(s.source)).toBe(s.type === "drag");
+      if (s.source) expect(s.type).toBe("drag");
     }
   });
 

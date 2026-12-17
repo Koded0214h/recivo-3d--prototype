@@ -1,102 +1,191 @@
-import { CameraControls, CameraControlsImpl } from "@react-three/drei";
+import { CameraControls, CameraControlsImpl, Environment } from "@react-three/drei";
 import { Canvas, useThree } from "@react-three/fiber";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { ACESFilmicToneMapping, NoToneMapping } from "three";
 import { partStates, partToUse, type FixAction } from "../fix/fixReducer";
-import type { Trade, Vec3 } from "../trades/types";
+import type { Interaction, Part as PartData, Trade, Vec3, View } from "../trades/types";
 import { GROUND } from "./colors";
+import { Kitchen } from "./Kitchen";
+import { ModelProvider } from "./Model";
 import { Part } from "./Part";
 import { LabelTracker, PartLabel } from "./PartLabel";
 import { PartShape } from "./PartShape";
 
 const { ACTION } = CameraControlsImpl;
+const GESTURE = { tap: "Tap", tap_hold: "Hold", drag: "Drag" };
+const gesture = (step: Interaction) => (step.type === "drag" && !step.source ? "Pull out" : GESTURE[step.type]);
+const NONE: Vec3 = [0, 0, 0];
 
-type Props = { trade: Trade; done: number; dispatch: (action: FixAction) => void };
+type Props = {
+  trade: Trade;
+  done: number;
+  dispatch: (action: FixAction) => void;
+  /** Pulled-apart view: pieces are spread out, and tapping one picks it. */
+  apart: boolean;
+  picked: string | null;
+  onPick: (id: string) => void;
+  /** Called once the model is loaded and about to show. */
+  onReady: () => void;
+};
 
-export function Stage({ trade, done, dispatch }: Props) {
+const add = (a: Vec3, b: Vec3): Vec3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+
+/** Close-up of one piece, from the front. */
+function closeUp(part: PartData): View {
+  const at = add(add(part.position, part.apart ?? NONE), part.centre ?? NONE);
+  const distance = 0.5 + (part.size ?? 1) * 1.9;
+  return { from: add(at, [distance * 0.3, distance * 0.22, distance * 0.93]), at };
+}
+
+export function Stage({ trade, done, dispatch, apart, picked, onPick, onReady }: Props) {
   const [reducedMotion] = useState(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [holding, setHolding] = useState(false);
   const label = useRef<HTMLDivElement>(null);
   const states = useMemo(() => partStates(trade, done), [trade, done]);
 
-  const step = trade.interactions[done];
-  const activePart = step && trade.parts.find((p) => p.id === partToUse(step));
+  const step = apart ? undefined : trade.interactions[done];
   const source = step?.source && trade.parts.find((p) => p.id === step.source);
-  const slot = step?.source ? trade.parts.find((p) => p.id === step.target)!.position : null;
+  const target = step?.type === "drag" && trade.parts.find((p) => p.id === step.target);
+  // A new part goes to its target's original place, even if the old part has since been moved away.
+  const slot = target ? (step?.source ? target.position : states[target.id].position) : null;
 
-  // The latest view asked for by a step so far, or the starting view.
-  const view = trade.interactions.slice(0, done + 1).findLast((s) => s.view)?.view ?? trade.camera;
+  const labelled = trade.parts.find((p) => p.id === (step ? partToUse(step) : picked));
+  const labelText = labelled && (step ? `${gesture(step)}: ${labelled.label.toLowerCase()}` : labelled.label);
+
+  const view = useMemo(() => {
+    if (apart) {
+      const part = trade.parts.find((p) => p.id === picked);
+      return part ? closeUp(part) : trade.apartView!;
+    }
+    // The latest view asked for by a step so far, or the starting view.
+    return trade.interactions.slice(0, done + 1).findLast((s) => s.view)?.view ?? trade.view;
+  }, [trade, done, apart, picked]);
+
+  const parts = (
+    <>
+      {trade.parts.map(
+        (part) =>
+          states[part.id].visible && (
+            <Part
+              key={part.id}
+              part={part}
+              position={apart ? add(part.position, part.apart ?? NONE) : states[part.id].position}
+              turns={apart ? NONE : states[part.id].turns}
+              // Hidden rather than removed, so water carries on where it was afterwards.
+              shown={!apart || !part.passive}
+              step={step}
+              slot={slot}
+              reducedMotion={reducedMotion}
+              picked={apart && picked === part.id}
+              onPick={apart ? onPick : undefined}
+              onHoldChange={setHolding}
+              dispatch={dispatch}
+            />
+          ),
+      )}
+      {source && slot && (
+        <group position={slot} rotation={source.rotation}>
+          <PartShape part={source} ghost />
+        </group>
+      )}
+      {labelled && <LabelTracker label={label} part={labelled} />}
+    </>
+  );
 
   return (
     <>
-      <Canvas flat shadows="percentage" dpr={[1, 2]} camera={{ position: trade.camera, fov: 38 }}>
-        <CameraRig view={view} lookAt={trade.lookAt} animate={!reducedMotion} />
-
-        <hemisphereLight args={["#ffffff", "#b8c4d3", 1.9]} />
-        <directionalLight
-          position={[3, 6, 4]}
-          intensity={1.7}
-          castShadow
-          shadow-mapSize={[2048, 2048]}
-          shadow-normalBias={0.03}
-        >
-          <orthographicCamera attach="shadow-camera" args={[-4, 4, 4, -4, 0.1, 20]} />
-        </directionalLight>
-        <directionalLight position={[-3, 3, -5]} intensity={0.6} />
-
-        <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-          <circleGeometry args={[3.4, 72]} />
-          <meshStandardMaterial color={GROUND} roughness={1} />
-        </mesh>
-
-        {trade.parts.map(
-          (part) =>
-            states[part.id].visible && (
-              <Part
-                key={part.id}
-                part={part}
-                position={states[part.id].position}
-                step={step}
-                slot={slot}
-                reducedMotion={reducedMotion}
-                onHoldChange={setHolding}
-                dispatch={dispatch}
-              />
-            ),
+      <Canvas
+        shadows="percentage"
+        dpr={[1, 2]}
+        gl={{ toneMapping: trade.model ? ACESFilmicToneMapping : NoToneMapping }}
+        camera={{ position: trade.view.from, fov: 38, near: 0.02, far: 60 }}
+      >
+        <CameraRig view={view} animate={!reducedMotion} />
+        {trade.model ? (
+          <Suspense>
+            <RealLights />
+            <ModelProvider url={trade.model} onReady={onReady}>
+              {trade.room === "kitchen" && <Kitchen model={trade.model} />}
+              {parts}
+            </ModelProvider>
+          </Suspense>
+        ) : (
+          <>
+            <PlainLights />
+            {parts}
+          </>
         )}
-
-        {source && slot && (
-          <group position={slot} rotation={source.rotation}>
-            <PartShape part={source} ghost />
-          </group>
-        )}
-        {activePart && <LabelTracker label={label} part={activePart} />}
       </Canvas>
-      {activePart && <PartLabel ref={label} part={activePart} step={step} holding={holding} />}
+      {labelText && <PartLabel ref={label} text={labelText} holding={holding} />}
     </>
   );
 }
 
-function CameraRig({ view, lookAt, animate }: { view: Vec3; lookAt: Vec3; animate: boolean }) {
+/** A real room, photographed in HDR, lights the model and shows up in the metal. */
+function RealLights() {
+  return (
+    <>
+      <Environment files="/hdr/interior.exr" environmentIntensity={0.75} />
+      <directionalLight
+        color="#fff1df"
+        position={[2.4, 5, 5]}
+        intensity={2.2}
+        castShadow
+        shadow-mapSize={[2048, 2048]}
+        shadow-radius={5}
+        shadow-bias={-0.0004}
+        shadow-normalBias={0.01}
+      >
+        <orthographicCamera attach="shadow-camera" args={[-2.8, 2.8, 2.8, -2.8, 0.5, 14]} />
+      </directionalLight>
+    </>
+  );
+}
+
+function PlainLights() {
+  return (
+    <>
+      <hemisphereLight args={["#ffffff", "#b8c4d3", 1.9]} />
+      <directionalLight
+        position={[3, 6, 4]}
+        intensity={1.7}
+        castShadow
+        shadow-mapSize={[2048, 2048]}
+        shadow-normalBias={0.03}
+      >
+        <orthographicCamera attach="shadow-camera" args={[-4, 4, 4, -4, 0.1, 20]} />
+      </directionalLight>
+      <directionalLight position={[-3, 3, -5]} intensity={0.6} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+        <circleGeometry args={[3.4, 72]} />
+        <meshStandardMaterial color={GROUND} roughness={1} />
+      </mesh>
+    </>
+  );
+}
+
+function CameraRig({ view, animate }: { view: View; animate: boolean }) {
   const controls = useRef<CameraControls>(null);
   const placed = useRef(false);
   // Step back on narrow screens so the whole job fits. Rounded so small resizes don't move the camera.
   const back = useThree((s) => Math.round(Math.max(1, 1.2 / (s.size.width / s.size.height)) * 5) / 5);
 
   useEffect(() => {
-    const [x, y, z] = view.map((v, i) => lookAt[i] + (v - lookAt[i]) * back);
-    controls.current?.setLookAt(x, y, z, ...lookAt, animate && placed.current);
+    const [x, y, z] = view.from.map((v, i) => view.at[i] + (v - view.at[i]) * back);
+    controls.current?.setLookAt(x, y, z, ...view.at, animate && placed.current);
     placed.current = true;
-  }, [view, lookAt, back, animate]);
+  }, [view, back, animate]);
 
   return (
     <CameraControls
       ref={controls}
       makeDefault
-      minDistance={2}
+      smoothTime={0.35}
+      minDistance={0.3}
       maxDistance={14}
-      maxPolarAngle={Math.PI / 2 - 0.03}
-      mouseButtons={{ left: ACTION.ROTATE, middle: ACTION.DOLLY, right: ACTION.NONE, wheel: ACTION.DOLLY }}
-      touches={{ one: ACTION.TOUCH_ROTATE, two: ACTION.TOUCH_DOLLY, three: ACTION.NONE }}
+      maxPolarAngle={Math.PI / 2 + 0.25}
+      mouseButtons={{ left: ACTION.ROTATE, middle: ACTION.DOLLY, right: ACTION.TRUCK, wheel: ACTION.DOLLY }}
+      touches={{ one: ACTION.TOUCH_ROTATE, two: ACTION.TOUCH_DOLLY_TRUCK, three: ACTION.NONE }}
     />
   );
 }

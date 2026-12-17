@@ -35,7 +35,10 @@ export function fixReducer(trade: Trade, state: FixState, action: FixAction): Fi
     case "doStep":
       return finish();
     case "missed":
-      return hint(state, "Not quite. Drop it on the faded blue shape.");
+      return hint(
+        state,
+        step.source ? "Not quite. Drop it on the faded blue shape." : "Keep going. Pull it right out.",
+      );
     case "act": {
       if (action.part !== partToUse(step)) {
         const label = trade.parts.find((p) => p.id === action.part)?.label;
@@ -47,17 +50,20 @@ export function fixReducer(trade: Trade, state: FixState, action: FixAction): Fi
   }
 }
 
-export type PartState = { position: Vec3; visible: boolean };
+export type PartState = { position: Vec3; visible: boolean; turns: Vec3 };
 
 /** Where every part is, and whether it shows, after the steps done so far. */
 export function partStates(trade: Trade, done: number): Record<string, PartState> {
   const home = Object.fromEntries(trade.parts.map((p) => [p.id, p.position]));
   const states = Object.fromEntries(
-    trade.parts.map((p): [string, PartState] => [p.id, { position: p.position, visible: !p.hidden }]),
+    trade.parts.map((p): [string, PartState] => [p.id, { position: p.position, visible: !p.hidden, turns: [0, 0, 0] }]),
   );
   for (const step of trade.interactions.slice(0, done)) {
     if (step.source) states[step.source].position = home[step.target];
     for (const [id, to] of Object.entries(step.moves ?? {})) states[id].position = to === "home" ? home[id] : to;
+    for (const [id, by] of Object.entries(step.turns ?? {})) {
+      states[id].turns = states[id].turns.map((t, i) => t + by[i]) as Vec3;
+    }
     for (const id of step.shows ?? []) states[id].visible = true;
     for (const id of step.hides ?? []) states[id].visible = false;
   }

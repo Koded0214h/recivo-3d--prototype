@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "models": "blender/build.sh"
   },
   "dependencies": {
     "@fontsource-variable/schibsted-grotesk": "^5.3.1",

@@ -1,7 +1,9 @@
 export type Vec3 = [number, number, number];
 
-/** Placeholder geometry. Goes away once real models are in. */
 export type Shape =
+  /** A real piece: the object with the same name as the part id in the trade's model file. */
+  | { kind: "model" }
+  // The rest are placeholders, for trades that have no model yet.
   | { kind: "box"; size: Vec3 }
   | { kind: "cylinder"; radius: number; length: number }
   | { kind: "tube"; points: Vec3[]; radius: number }
@@ -11,7 +13,7 @@ export type Shape =
   | { kind: "rods"; points: Vec3[]; radius: number; length: number };
 
 export type Part = {
-  /** Also the object name to use in Blender later. */
+  /** Also the object name in the Blender model. */
   id: string;
   label: string;
   shape: Shape;
@@ -29,7 +31,27 @@ export type Part = {
   hitSize?: Vec3;
   /** Where the floating label sits, relative to the part. */
   labelAt?: Vec3;
+  /** One line on what the part is for. */
+  about?: string;
+  /** Heading in the parts list. */
+  group?: string;
+  /** Middle of the part, relative to its position. The camera looks here when the part is picked. */
+  centre?: Vec3;
+  /** Longest side. */
+  size?: number;
+  /** How far the part moves in the pulled-apart view. */
+  apart?: Vec3;
+  /** How water moves once it shows. */
+  water?:
+    /** One drop falling this far, over and over. */
+    | { kind: "drip"; distance: number }
+    /** Runs down from the part's position. Stops after `seconds`, if given. */
+    | { kind: "stream"; seconds?: number }
+    /** A water top that rises, and widens to its full size from `from` (0 to 1). */
+    | { kind: "fill"; rise: number; seconds: number; from: number };
 };
+
+export type View = { from: Vec3; at: Vec3 };
 
 /** First five fields match Recivo's own scene format. */
 export type Interaction = {
@@ -37,7 +59,7 @@ export type Interaction = {
   label: string;
   type: "tap" | "tap_hold" | "drag";
   target: string;
-  /** For drag steps: the part being dragged onto `target`. */
+  /** For drag steps: the part being dragged onto `target`. Without it, `target` itself is pulled out. */
   source?: string;
 
   hint: string;
@@ -47,8 +69,10 @@ export type Interaction = {
   hides?: string[];
   /** Where parts go after this step. "home" puts one back where it started. */
   moves?: Record<string, Vec3 | "home">;
-  /** Camera position to move to when this step begins. */
-  view?: Vec3;
+  /** Adds to a part's rotation, in full turns around x, y, z. For nuts, screws and handles. */
+  turns?: Record<string, Vec3>;
+  /** Where the camera moves when this step begins. */
+  view?: View;
 };
 
 export type Trade = {
@@ -60,8 +84,13 @@ export type Trade = {
   job: string;
   complaint: string;
   fixed: string;
-  camera: Vec3;
-  lookAt: Vec3;
+  view: View;
+  /** Model file. Without one, parts are drawn as placeholder shapes. */
+  model?: string;
+  /** Room built in code around the model. */
+  room?: "kitchen";
+  /** Camera for the pulled-apart view. Trades without it don't offer that view. */
+  apartView?: View;
   parts: Part[];
   interactions: Interaction[];
 };

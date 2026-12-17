@@ -1,6 +1,6 @@
-import type { Trade, Vec3 } from "./types";
+import type { Trade, View } from "./types";
 
-const BACK: Vec3 = [-1.3, 2, -4.4];
+const BACK: View = { from: [-1.3, 2, -4.4], at: [0, 1.2, 0] };
 const DARK = "#2b384a";
 
 export const phone: Trade = {
@@ -10,8 +10,7 @@ export const phone: Trade = {
   job: "Phone won't power on",
   complaint: "My phone fell, and now it won't come on.",
   fixed: "Phone fixed. It powers on again.",
-  camera: [1.4, 1.9, 4.4],
-  lookAt: [0, 1.2, 0],
+  view: { from: [1.4, 1.9, 4.4], at: [0, 1.2, 0] },
   parts: [
     {
       id: "stand",
@@ -168,7 +167,7 @@ export const phone: Trade = {
       label: "Power it on",
       type: "tap_hold",
       target: "power_button",
-      view: [2.4, 1.9, 4],
+      view: { from: [2.4, 1.9, 4], at: [0, 1.2, 0] },
       shows: ["screen_lit"],
       hint: "Hold the yellow button on the side of the phone.",
       result: "The screen lights up.",

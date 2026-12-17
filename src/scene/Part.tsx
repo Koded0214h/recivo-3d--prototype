@@ -5,29 +5,53 @@ import { Plane, Raycaster, Vector2, Vector3, type Group } from "three";
 import { partToUse, type FixAction } from "../fix/fixReducer";
 import type { Interaction, Part as PartData, Vec3 } from "../trades/types";
 import { PartShape } from "./PartShape";
+import { moveWater } from "./water";
 
 export const HOLD_MS = 700;
 /** Moving further than this, in pixels, means the user is orbiting and not pressing. */
 const PRESS_SLOP = 8;
 /** How close to its slot a dragged part must be dropped. */
 const SNAP_DISTANCE = 0.45;
+/** How far a part must be pulled before it counts as out. */
+const PULL_DISTANCE = 0.4;
 
 type Props = {
   part: PartData;
   position: Vec3;
+  turns: Vec3;
   step: Interaction | undefined;
-  /** Where the current drag step ends. */
+  /** Where the current drag step ends, or starts if the part is being pulled out. */
   slot: Vec3 | null;
   reducedMotion: boolean;
+  shown?: boolean;
+  /** Picked in the pulled-apart view. */
+  picked: boolean;
+  /** Replaces the fix gestures: a tap just picks the part. */
+  onPick?: (id: string) => void;
   onHoldChange: (holding: boolean) => void;
   dispatch: (action: FixAction) => void;
 };
 
-export function Part({ part, position, step, slot, reducedMotion, onHoldChange, dispatch }: Props) {
+export function Part({
+  part,
+  position,
+  turns,
+  step,
+  slot,
+  reducedMotion,
+  shown = true,
+  picked,
+  onPick,
+  onHoldChange,
+  dispatch,
+}: Props) {
+  const spin = useRef<Group>(null);
   const group = useRef<Group>(null);
   const dragTo = useRef<Vector3 | null>(null);
   const endGesture = useRef<(() => void) | null>(null);
   // Only places the part on mount; useFrame moves it from there.
+  /** Seconds since the part appeared. */
+  const age = useRef(0);
   const [start] = useState(position);
 
   const camera = useThree((s) => s.camera);
@@ -49,6 +73,19 @@ export function Part({ part, position, step, slot, reducedMotion, onHoldChange, 
     const speed = dragTo.current ? 30 : 8;
     const amount = reducedMotion ? 1 : 1 - Math.exp(-speed * dt);
     group.current?.position.lerp(dragTo.current ?? rest, amount);
+
+    const rotation = spin.current?.rotation;
+    if (rotation) {
+      // Slower than moving, so you can see a nut or a handle going round.
+      const step = reducedMotion ? 1 : 1 - Math.exp(-3.5 * dt);
+      rotation.x += (turns[0] * Math.PI * 2 - rotation.x) * step;
+      rotation.y += (turns[1] * Math.PI * 2 - rotation.y) * step;
+      rotation.z += (turns[2] * Math.PI * 2 - rotation.z) * step;
+    }
+    if (part.water && spin.current) {
+      age.current += dt;
+      moveWater(spin.current, part, reducedMotion ? Infinity : age.current);
+    }
   });
 
   /** Follows the pointer on a plane that faces the camera and runs through the slot. */
@@ -113,10 +150,11 @@ export function Part({ part, position, step, slot, reducedMotion, onHoldChange, 
       const droppedAt = dragTo.current;
       end();
       if (ev.type === "pointercancel") return;
-      if (!moved) dispatch({ type: "act", gesture: "tap", part: part.id });
+      if (!moved) onPick ? onPick(part.id) : dispatch({ type: "act", gesture: "tap", part: part.id });
       else if (slotAt && droppedAt) {
-        const fits = droppedAt.distanceTo(slotAt) < SNAP_DISTANCE;
-        dispatch(fits ? { type: "act", gesture: "drag", part: part.id } : { type: "missed" });
+        const distance = droppedAt.distanceTo(slotAt);
+        const worked = step?.source ? distance < SNAP_DISTANCE : distance > PULL_DISTANCE;
+        dispatch(worked ? { type: "act", gesture: "drag", part: part.id } : { type: "missed" });
       }
     };
     const end = () => {
@@ -151,8 +189,10 @@ export function Part({ part, position, step, slot, reducedMotion, onHoldChange, 
       };
 
   return (
-    <group ref={group} name={part.id} position={start} rotation={part.rotation} {...handlers}>
-      <PartShape part={part} active={active} />
+    <group ref={group} name={part.id} visible={shown} position={start} rotation={part.rotation} {...handlers}>
+      <group ref={spin}>
+        <PartShape part={part} active={active || picked} />
+      </group>
       {active && part.hitSize && (
         <mesh>
           <boxGeometry args={part.hitSize} />
