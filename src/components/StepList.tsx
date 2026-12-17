@@ -1,8 +1,15 @@
+import { useEffect, useRef } from "react";
 import type { Interaction } from "../trades/types";
 
 type Props = { steps: Interaction[]; done: number; onDoStep: () => void };
 
 export function StepList({ steps, done, onDoStep }: Props) {
+  const current = useRef<HTMLLIElement>(null);
+  // Keep the current step in sight in a long job. On phones the list is below the stage, so leave the page still.
+  useEffect(() => {
+    if (done && matchMedia("(min-width: 64rem)").matches) current.current?.scrollIntoView({ block: "nearest" });
+  }, [done]);
+
   return (
     <ol>
       {steps.map((step, i) => {
@@ -11,6 +18,7 @@ export function StepList({ steps, done, onDoStep }: Props) {
         return (
           <li
             key={step.id}
+            ref={isCurrent ? current : undefined}
             aria-current={isCurrent ? "step" : undefined}
             className={`flex gap-3 rounded-lg px-3 py-2.5 ${isCurrent ? "bg-accent-tint" : ""}`}
           >

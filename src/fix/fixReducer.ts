@@ -50,16 +50,25 @@ export function fixReducer(trade: Trade, state: FixState, action: FixAction): Fi
   }
 }
 
+const NO_TURN: Vec3 = [0, 0, 0];
+
 export type PartState = { position: Vec3; visible: boolean; turns: Vec3 };
 
 /** Where every part is, and whether it shows, after the steps done so far. */
 export function partStates(trade: Trade, done: number): Record<string, PartState> {
   const home = Object.fromEntries(trade.parts.map((p) => [p.id, p.position]));
+  const startTurn = Object.fromEntries(trade.parts.map((p) => [p.id, p.startTurn ?? NO_TURN]));
   const states = Object.fromEntries(
-    trade.parts.map((p): [string, PartState] => [p.id, { position: p.position, visible: !p.hidden, turns: [0, 0, 0] }]),
+    trade.parts.map((p): [string, PartState] => [
+      p.id,
+      { position: p.position, visible: !p.hidden, turns: startTurn[p.id] },
+    ]),
   );
   for (const step of trade.interactions.slice(0, done)) {
-    if (step.source) states[step.source].position = home[step.target];
+    if (step.source) {
+      states[step.source].position = home[step.target];
+      states[step.source].turns = startTurn[step.target];
+    }
     for (const [id, to] of Object.entries(step.moves ?? {})) states[id].position = to === "home" ? home[id] : to;
     for (const [id, by] of Object.entries(step.turns ?? {})) {
       states[id].turns = states[id].turns.map((t, i) => t + by[i]) as Vec3;

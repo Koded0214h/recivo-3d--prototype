@@ -10,6 +10,7 @@ import { ModelProvider } from "./Model";
 import { Part } from "./Part";
 import { LabelTracker, PartLabel } from "./PartLabel";
 import { PartShape } from "./PartShape";
+import { Workshop } from "./Workshop";
 
 const { ACTION } = CameraControlsImpl;
 const GESTURE = { tap: "Tap", tap_hold: "Hold", drag: "Drag" };
@@ -36,7 +37,8 @@ function closeUp(part: PartData): View {
   const distance = 0.5 + (part.size ?? 1) * 1.9;
   const tilt = part.rotation?.[0] ?? 0;
   const side = (part.apart?.[0] ?? 0) < 0 ? -0.3 : 0.3;
-  return { from: add(at, [distance * side, distance * (tilt ? 0.5 : 0.22), distance * (tilt < 0 ? -0.93 : 0.93)]), at };
+  const front = part.fromBehind || tilt < 0 ? -0.93 : 0.93;
+  return { from: add(at, [distance * side, distance * (tilt ? 0.5 : 0.22), distance * front]), at };
 }
 
 export function Stage({ trade, done, dispatch, apart, picked, onPick, onReady }: Props) {
@@ -49,6 +51,7 @@ export function Stage({ trade, done, dispatch, apart, picked, onPick, onReady }:
   const source = step?.source && trade.parts.find((p) => p.id === step.source);
   const target = step?.type === "drag" && trade.parts.find((p) => p.id === step.target);
   // A new part goes to its target's original place, even if the old part has since been moved away.
+  const slotTurn = (target && target.startTurn) || NONE;
   const slot = target ? (step?.source ? target.position : states[target.id].position) : null;
 
   const labelled = trade.parts.find((p) => p.id === (step ? partToUse(step) : picked));
@@ -67,16 +70,20 @@ export function Stage({ trade, done, dispatch, apart, picked, onPick, onReady }:
     <>
       {trade.parts.map(
         (part) =>
-          states[part.id].visible && (
+          // Pulled apart, every piece on the list is there, whatever the job has done so far.
+          (states[part.id].visible || (apart && !part.passive)) && (
             <Part
               key={part.id}
               part={part}
               position={apart ? add(part.position, part.apart ?? NONE) : states[part.id].position}
-              turns={apart ? NONE : states[part.id].turns}
+              turns={apart ? (part.startTurn ?? NONE) : states[part.id].turns}
               // Hidden rather than removed, so water carries on where it was afterwards.
               shown={!apart || !part.passive}
               step={step}
               slot={slot}
+              slotTurn={slotTurn}
+              // Pulled apart, it only stays with its leader if it has no place of its own.
+              leader={apart && part.apart ? undefined : trade.parts.find((p) => p.id === part.fixedTo)}
               reducedMotion={reducedMotion}
               picked={apart && picked === part.id}
               onPick={apart ? onPick : undefined}
@@ -87,7 +94,9 @@ export function Stage({ trade, done, dispatch, apart, picked, onPick, onReady }:
       )}
       {source && slot && (
         <group position={slot} rotation={source.rotation}>
-          <PartShape part={source} ghost />
+          <group rotation={slotTurn.map((t) => t * Math.PI * 2) as Vec3}>
+            <PartShape part={source} ghost />
+          </group>
         </group>
       )}
       {labelled && <LabelTracker label={label} part={labelled} />}
@@ -108,6 +117,7 @@ export function Stage({ trade, done, dispatch, apart, picked, onPick, onReady }:
             <RealLights place={trade.place ?? "kitchen"} />
             <ModelProvider url={trade.model} onReady={onReady}>
               {trade.place === "kitchen" && <Kitchen model={trade.model} />}
+              {trade.place === "workshop" && <Workshop />}
               {parts}
             </ModelProvider>
           </Suspense>
@@ -125,6 +135,7 @@ export function Stage({ trade, done, dispatch, apart, picked, onPick, onReady }:
 
 const LIGHT = {
   kitchen: { hdr: "/hdr/interior.exr", sky: 0.75, sun: [2.4, 5, 5] as Vec3, strength: 2.2, reach: 2.8 },
+  workshop: { hdr: "/hdr/interior.exr", sky: 0.75, sun: [2.4, 5, 5] as Vec3, strength: 2.2, reach: 2.8 },
   yard: { hdr: "/hdr/forest.exr", sky: 1.1, sun: [3.2, 7.5, 5] as Vec3, strength: 3, reach: 5 },
 };
 

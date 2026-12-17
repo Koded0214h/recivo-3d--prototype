@@ -22,7 +22,8 @@ const DRAWINGS: Record<string, ReactNode> = {
     <>
       <rect x="70" y="8" width="60" height="106" rx="9" />
       <path d="M136 36v18" />
-      <rect className="stroke-fault" x="84" y="40" width="32" height="48" rx="3" />
+      <path className="stroke-fault" d="M118 18 106 34l10 12M106 34 88 30M106 34l-8 22" />
+      <rect className="stroke-fault" x="84" y="66" width="32" height="34" rx="3" />
     </>
   ),
 };

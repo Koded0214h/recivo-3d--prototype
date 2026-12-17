@@ -1,0 +1,1814 @@
+[
+ {
+  "id": "display",
+  "label": "Screen assembly",
+  "group": "Screen",
+  "position": [
+   -0.4503,
+   1.45,
+   0.0962
+  ],
+  "labelAt": [
+   0.4503,
+   1.0108,
+   0.0057
+  ],
+  "centre": [
+   0.4503,
+   0.0,
+   0.0057
+  ],
+  "size": 1.8655,
+  "apart": [
+   -1.456,
+   0.0,
+   0.312
+  ],
+  "about": "Holds the panel and its electronics."
+ },
+ {
+  "id": "screen_cable",
+  "label": "Screen cables",
+  "group": "Screen",
+  "position": [
+   -0.2233,
+   1.5943,
+   0.0692
+  ],
+  "labelAt": [
+   0.0,
+   0.1394,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.2295,
+  "apart": [
+   -1.456,
+   0.0,
+   0.312
+  ],
+  "about": "Carry the picture and touch between the screen and the logic board."
+ },
+ {
+  "id": "oled_panel",
+  "label": "OLED panel",
+  "group": "Screen",
+  "position": [
+   0.0,
+   1.4491,
+   0.1065
+  ],
+  "labelAt": [
+   0.0,
+   1.0156,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 1.8751,
+  "apart": [
+   -2.496,
+   0.0,
+   0.312
+  ],
+  "about": "6.3 inch LTPO OLED, 1 to 120 Hz, laminated to the support plate."
+ },
+ {
+  "id": "cover_glass",
+  "label": "Cover glass",
+  "group": "Screen",
+  "position": [
+   0.0,
+   1.45,
+   0.1181
+  ],
+  "labelAt": [
+   0.0,
+   1.0353,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 1.9146,
+  "apart": [
+   -3.536,
+   0.0,
+   0.312
+  ],
+  "about": "Hardened glass. It cracked from the corner that hit the floor."
+ },
+ {
+  "id": "gasket",
+  "label": "Display seal",
+  "group": "Screen",
+  "position": [
+   0.0,
+   1.45,
+   0.0944
+  ],
+  "labelAt": [
+   0.0,
+   1.0348,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 1.9136,
+  "apart": [
+   -1.456,
+   0.0,
+   0.572
+  ],
+  "about": "Die-cut adhesive that bonds the display and keeps water out."
+ },
+ {
+  "id": "screen_lit",
+  "label": "Lit screen",
+  "group": "Screen",
+  "position": [
+   0.0,
+   1.45,
+   0.0953
+  ],
+  "labelAt": [
+   0.0,
+   1.0146,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 1.8733
+ },
+ {
+  "id": "screen_cable_open",
+  "label": "Screen cables",
+  "group": "Screen",
+  "position": [
+   -0.2897,
+   1.5943,
+   0.198
+  ],
+  "labelAt": [
+   0.0,
+   0.1394,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.3622
+ },
+ {
+  "id": "new_screen_cable",
+  "label": "Screen cables",
+  "group": "Screen",
+  "position": [
+   1.3107,
+   0.156,
+   0.298
+  ],
+  "labelAt": [
+   0.0,
+   0.1394,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.2295
+ },
+ {
+  "id": "battery",
+  "label": "Battery",
+  "group": "Battery and charging",
+  "position": [
+   0.1781,
+   1.3218,
+   0.0514
+  ],
+  "labelAt": [
+   0.0,
+   0.5598,
+   0.0119
+  ],
+  "centre": [
+   0.0,
+   0.0047,
+   0.0119
+  ],
+  "size": 0.9542,
+  "apart": [
+   2.288,
+   0.104,
+   0.312
+  ],
+  "about": "Lithium battery. This one has swollen and burnt."
+ },
+ {
+  "id": "battery_plug",
+  "label": "Battery plug",
+  "group": "Battery and charging",
+  "position": [
+   -0.0195,
+   1.7776,
+   0.0468
+  ],
+  "labelAt": [
+   -0.0933,
+   0.0975,
+   0.0088
+  ],
+  "centre": [
+   -0.0933,
+   -0.0271,
+   0.0088
+  ],
+  "size": 0.1866,
+  "apart": [
+   2.288,
+   0.182,
+   0.312
+  ],
+  "about": "Always the first cable out and the last one in."
+ },
+ {
+  "id": "wireless_coil",
+  "label": "Charging coil",
+  "group": "Battery and charging",
+  "position": [
+   0.0,
+   1.2998,
+   0.0151
+  ],
+  "labelAt": [
+   0.0,
+   0.6182,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 1.0803,
+  "apart": [
+   3.406,
+   0.143,
+   0.312
+  ],
+  "about": "Copper charging coil, ferrite and the alignment magnet ring."
+ },
+ {
+  "id": "usb_port",
+  "label": "USB-C port",
+  "group": "Battery and charging",
+  "position": [
+   -0.1475,
+   0.741,
+   0.0533
+  ],
+  "labelAt": [
+   0.0,
+   0.3297,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.5109,
+  "apart": [
+   0.0,
+   -0.39,
+   0.234
+  ],
+  "about": "Charging port, primary microphone and the lower flex cable."
+ },
+ {
+  "id": "battery_tabs",
+  "label": "Battery adhesive tabs",
+  "group": "Battery and charging",
+  "position": [
+   0.1755,
+   0.859,
+   0.0483
+  ],
+  "labelAt": [
+   0.0,
+   0.097,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.3419,
+  "apart": [
+   2.288,
+   -0.078,
+   0.312
+  ],
+  "about": "Stretchy glue strips. Pull them out and the battery comes free."
+ },
+ {
+  "id": "logic_board",
+  "label": "Logic board",
+  "group": "Logic board",
+  "position": [
+   -0.0026,
+   1.5605,
+   0.053
+  ],
+  "labelAt": [
+   0.0,
+   0.7606,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 1.3652,
+  "apart": [
+   1.3,
+   0.0,
+   0.312
+  ],
+  "about": "Ten-layer main board carrying power, compute, storage and radio."
+ },
+ {
+  "id": "soc_shield",
+  "label": "Processor shield",
+  "group": "Logic board",
+  "position": [
+   -0.2106,
+   2.0376,
+   0.0622
+  ],
+  "labelAt": [
+   0.0,
+   0.2168,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.3555,
+  "apart": [
+   1.3,
+   0.494,
+   0.806
+  ],
+  "about": "Nickel-silver can that blocks interference and spreads heat."
+ },
+ {
+  "id": "soc",
+  "label": "R1 Pro processor",
+  "group": "Logic board",
+  "position": [
+   -0.2652,
+   2.0376,
+   0.0582
+  ],
+  "labelAt": [
+   0.0,
+   0.1729,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.1898,
+  "apart": [
+   1.3,
+   0.0,
+   0.572
+  ],
+  "about": "Eight-core processor with memory stacked on top, 800 solder balls."
+ },
+ {
+  "id": "nand",
+  "label": "Storage, 512 GB",
+  "group": "Logic board",
+  "position": [
+   -0.3276,
+   1.6736,
+   0.0576
+  ],
+  "labelAt": [
+   0.0,
+   0.1657,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.1755,
+  "apart": [
+   1.3,
+   0.0,
+   0.494
+  ],
+  "about": "Flash storage. Holds the system and all user data."
+ },
+ {
+  "id": "pmic",
+  "label": "Power controller",
+  "group": "Logic board",
+  "position": [
+   -0.3406,
+   1.489,
+   0.0566
+  ],
+  "labelAt": [
+   0.0,
+   0.1352,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.1144,
+  "apart": [
+   1.3,
+   0.0,
+   0.494
+  ],
+  "about": "Generates and sequences every supply rail on the board."
+ },
+ {
+  "id": "modem",
+  "label": "5G modem",
+  "group": "Logic board",
+  "position": [
+   -0.3302,
+   1.3148,
+   0.0573
+  ],
+  "labelAt": [
+   0.0,
+   0.1443,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.1326,
+  "apart": [
+   1.3,
+   0.0,
+   0.494
+  ],
+  "about": "Baseband processor for cellular voice and data."
+ },
+ {
+  "id": "conn_cover",
+  "label": "Connector cover",
+  "group": "Logic board",
+  "position": [
+   -0.1586,
+   1.6327,
+   0.0681
+  ],
+  "labelAt": [
+   0.0,
+   0.2255,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.295,
+  "apart": [
+   1.3,
+   0.0,
+   0.624
+  ],
+  "about": "Steel plate clamping the battery and display connectors."
+ },
+ {
+  "id": "vapor_chamber",
+  "label": "Vapour chamber",
+  "group": "Logic board",
+  "position": [
+   -0.1989,
+   1.5714,
+   0.0288
+  ],
+  "labelAt": [
+   0.0,
+   0.7012,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 1.2464,
+  "apart": [
+   2.106,
+   0.0,
+   0.312
+  ],
+  "about": "Sealed copper plate that carries heat away from the processor."
+ },
+ {
+  "id": "coax",
+  "label": "Antenna cable",
+  "group": "Logic board",
+  "position": [
+   -0.1547,
+   1.6138,
+   0.0556
+  ],
+  "labelAt": [
+   0.0,
+   0.6854,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 1.2147,
+  "apart": [
+   1.3,
+   0.0,
+   0.442
+  ],
+  "about": "Coaxial link between the lower antenna and the radio section."
+ },
+ {
+  "id": "cam_cover",
+  "label": "Camera bracket",
+  "group": "Cameras",
+  "position": [
+   0.208,
+   2.1688,
+   0.0772
+  ],
+  "labelAt": [
+   0.0,
+   0.2716,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.3872,
+  "apart": [
+   0.0,
+   0.806,
+   0.52
+  ],
+  "about": "Stamped steel bracket that holds the rear cameras square."
+ },
+ {
+  "id": "cam_main",
+  "label": "Main camera",
+  "group": "Cameras",
+  "position": [
+   0.3217,
+   2.1015,
+   0.026
+  ],
+  "labelAt": [
+   0.0,
+   0.3157,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.4755,
+  "apart": [
+   0.0,
+   0.0,
+   0.364
+  ],
+  "about": "50 MP, f/1.7, sensor-shift stabilisation."
+ },
+ {
+  "id": "cam_ultrawide",
+  "label": "Ultra-wide camera",
+  "group": "Cameras",
+  "position": [
+   0.2818,
+   1.9975,
+   0.026
+  ],
+  "labelAt": [
+   0.0,
+   0.2117,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.2675,
+  "apart": [
+   0.0,
+   0.0,
+   0.364
+  ],
+  "about": "48 MP, f/2.2, 120 degree field of view."
+ },
+ {
+  "id": "cam_tele",
+  "label": "Telephoto camera",
+  "group": "Cameras",
+  "position": [
+   0.117,
+   2.0488,
+   0.026
+  ],
+  "labelAt": [
+   0.0,
+   0.2631,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.3702,
+  "apart": [
+   0.0,
+   0.0,
+   0.364
+  ],
+  "about": "12 MP, f/2.8, 3x optical zoom."
+ },
+ {
+  "id": "front_camera",
+  "label": "Front camera",
+  "group": "Cameras",
+  "position": [
+   -0.0419,
+   2.2695,
+   0.0666
+  ],
+  "labelAt": [
+   0.0,
+   0.1588,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.362,
+  "apart": [
+   0.0,
+   0.156,
+   0.39
+  ],
+  "about": "Selfie camera with infrared camera and dot projector."
+ },
+ {
+  "id": "flash",
+  "label": "Flash and depth sensor",
+  "group": "Cameras",
+  "position": [
+   0.0661,
+   2.1598,
+   0.0296
+  ],
+  "labelAt": [
+   0.0,
+   0.2665,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.377,
+  "apart": [
+   0.0,
+   0.0,
+   -1.456
+  ],
+  "about": "Four-die torch LED, laser depth sensor and rear microphone."
+ },
+ {
+  "id": "earpiece",
+  "label": "Earpiece speaker",
+  "group": "Sound and touch",
+  "position": [
+   -0.1404,
+   2.3033,
+   0.0523
+  ],
+  "labelAt": [
+   0.0,
+   0.1529,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.4368,
+  "apart": [
+   0.0,
+   0.182,
+   0.208
+  ],
+  "about": "Call speaker, also the second stereo channel."
+ },
+ {
+  "id": "loudspeaker",
+  "label": "Loudspeaker",
+  "group": "Sound and touch",
+  "position": [
+   0.2464,
+   0.6648,
+   0.0506
+  ],
+  "labelAt": [
+   0.0,
+   0.2288,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.3549,
+  "apart": [
+   0.0,
+   -0.052,
+   0.338
+  ],
+  "about": "Sealed speaker enclosure that fires through the bottom edge."
+ },
+ {
+  "id": "haptic",
+  "label": "Haptic motor",
+  "group": "Sound and touch",
+  "position": [
+   -0.2659,
+   0.7292,
+   0.0483
+  ],
+  "labelAt": [
+   0.0,
+   0.1606,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.3159,
+  "apart": [
+   0.0,
+   -0.052,
+   0.338
+  ],
+  "about": "Linear resonant actuator for taps and vibration."
+ },
+ {
+  "id": "chassis",
+  "label": "Phone frame",
+  "group": "Frame and covers",
+  "position": [
+   0.0,
+   1.45,
+   0.0534
+  ],
+  "labelAt": [
+   0.0,
+   1.0504,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 1.9448,
+  "about": "Brushed titanium band around an aluminium mid-plate. Every module bolts into it."
+ },
+ {
+  "id": "back_glass",
+  "label": "Back glass",
+  "group": "Frame and covers",
+  "position": [
+   0.0,
+   1.45,
+   -0.013
+  ],
+  "labelAt": [
+   0.0,
+   1.0353,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 1.9146,
+  "apart": [
+   0.0,
+   0.0,
+   -0.988
+  ],
+  "about": "Frosted glass with the camera plateau and sapphire lens covers."
+ },
+ {
+  "id": "sim_tray",
+  "label": "SIM tray",
+  "group": "Frame and covers",
+  "position": [
+   -0.3523,
+   0.9872,
+   0.0618
+  ],
+  "labelAt": [
+   0.0,
+   0.1686,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.2262,
+  "apart": [
+   -0.39,
+   0.0,
+   0.0
+  ],
+  "about": "Sealed nano-SIM tray."
+ },
+ {
+  "id": "btn_action",
+  "label": "Action button",
+  "group": "Frame and covers",
+  "position": [
+   -0.4512,
+   2.0285,
+   0.0533
+  ],
+  "labelAt": [
+   0.0,
+   0.1384,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.1209,
+  "apart": [
+   -0.182,
+   0.0,
+   0.0
+  ],
+  "about": "Titanium key cap on a sealed plunger."
+ },
+ {
+  "id": "btn_vol_up",
+  "label": "Volume up",
+  "group": "Frame and covers",
+  "position": [
+   -0.4512,
+   1.8595,
+   0.0533
+  ],
+  "labelAt": [
+   0.0,
+   0.1579,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.1599,
+  "apart": [
+   -0.182,
+   0.0,
+   0.0
+  ],
+  "about": "Titanium key cap on a sealed plunger."
+ },
+ {
+  "id": "btn_vol_down",
+  "label": "Volume down",
+  "group": "Frame and covers",
+  "position": [
+   -0.4512,
+   1.6788,
+   0.0533
+  ],
+  "labelAt": [
+   0.0,
+   0.158,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.1599,
+  "apart": [
+   -0.182,
+   0.0,
+   0.0
+  ],
+  "about": "Titanium key cap on a sealed plunger."
+ },
+ {
+  "id": "btn_power",
+  "label": "Power button",
+  "group": "Frame and covers",
+  "position": [
+   0.4512,
+   1.775,
+   0.0533
+  ],
+  "labelAt": [
+   0.0,
+   0.1944,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.2327,
+  "apart": [
+   0.182,
+   0.0,
+   0.0
+  ],
+  "about": "Titanium key cap on a sealed plunger."
+ },
+ {
+  "id": "key_flex",
+  "label": "Volume key flex",
+  "group": "Frame and covers",
+  "position": [
+   -0.4076,
+   1.8498,
+   0.0533
+  ],
+  "labelAt": [
+   0.0,
+   0.3282,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.5005,
+  "apart": [
+   0.0,
+   0.0,
+   0.39
+  ],
+  "about": "Dome switches for the action and volume keys."
+ },
+ {
+  "id": "power_flex",
+  "label": "Power key flex",
+  "group": "Frame and covers",
+  "position": [
+   0.4295,
+   1.7994,
+   0.0533
+  ],
+  "labelAt": [
+   0.0,
+   0.2129,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.2697,
+  "apart": [
+   0.0,
+   0.0,
+   0.39
+  ],
+  "about": "Dome switch for the power key."
+ },
+ {
+  "id": "screw_p1",
+  "label": "Bottom screw",
+  "group": "Screws",
+  "position": [
+   -0.0988,
+   0.5068,
+   0.0533
+  ],
+  "labelAt": [
+   0.0,
+   0.104,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.052,
+  "apart": [
+   0.0,
+   -0.286,
+   0.0
+  ],
+  "about": "Five-point screw. Holds the screen in."
+ },
+ {
+  "id": "screw_p2",
+  "label": "Bottom screw",
+  "group": "Screws",
+  "position": [
+   0.0988,
+   0.5068,
+   0.0533
+  ],
+  "labelAt": [
+   0.0,
+   0.104,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.052,
+  "apart": [
+   0.0,
+   -0.286,
+   0.0
+  ],
+  "about": "Five-point screw. Holds the screen in."
+ },
+ {
+  "id": "screw_c1",
+  "label": "Cover screw",
+  "group": "Screws",
+  "position": [
+   -0.2093,
+   1.7633,
+   0.0643
+  ],
+  "labelAt": [
+   0.0,
+   0.0929,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.0299,
+  "apart": [
+   1.3,
+   0.0,
+   0.78
+  ],
+  "about": "Three-point screw. Holds the connector cover."
+ },
+ {
+  "id": "screw_c2",
+  "label": "Cover screw",
+  "group": "Screws",
+  "position": [
+   -0.1105,
+   1.4968,
+   0.0643
+  ],
+  "labelAt": [
+   0.0,
+   0.0929,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.0299,
+  "apart": [
+   1.3,
+   0.0,
+   0.78
+  ],
+  "about": "Three-point screw. Holds the connector cover."
+ },
+ {
+  "id": "screw_c3",
+  "label": "Cover screw",
+  "group": "Screws",
+  "position": [
+   -0.2093,
+   1.5072,
+   0.0643
+  ],
+  "labelAt": [
+   0.0,
+   0.0929,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.0299,
+  "apart": [
+   1.3,
+   0.0,
+   0.78
+  ],
+  "about": "Three-point screw. Holds the connector cover."
+ },
+ {
+  "id": "screw_b1",
+  "label": "Board screw",
+  "group": "Screws",
+  "position": [
+   -0.4017,
+   2.217,
+   0.0433
+  ],
+  "labelAt": [
+   0.0,
+   0.0936,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.0312,
+  "apart": [
+   1.3,
+   0.0,
+   0.52
+  ],
+  "about": "Cross-head screw."
+ },
+ {
+  "id": "screw_b2",
+  "label": "Board screw",
+  "group": "Screws",
+  "position": [
+   -0.0026,
+   2.2157,
+   0.0433
+  ],
+  "labelAt": [
+   0.0,
+   0.0936,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.0312,
+  "apart": [
+   1.3,
+   0.0,
+   0.52
+  ],
+  "about": "Cross-head screw."
+ },
+ {
+  "id": "screw_b3",
+  "label": "Board screw",
+  "group": "Screws",
+  "position": [
+   -0.1209,
+   0.904,
+   0.0433
+  ],
+  "labelAt": [
+   0.0,
+   0.0936,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.0312,
+  "apart": [
+   1.3,
+   0.0,
+   0.52
+  ],
+  "about": "Cross-head screw."
+ },
+ {
+  "id": "screw_b4",
+  "label": "Board screw",
+  "group": "Screws",
+  "position": [
+   0.169,
+   1.9206,
+   0.0433
+  ],
+  "labelAt": [
+   0.0,
+   0.0936,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.0312,
+  "apart": [
+   1.3,
+   0.0,
+   0.52
+  ],
+  "about": "Cross-head screw."
+ },
+ {
+  "id": "screw_m1",
+  "label": "Camera screw",
+  "group": "Screws",
+  "position": [
+   0.182,
+   2.3418,
+   0.0633
+  ],
+  "labelAt": [
+   0.0,
+   0.0936,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.0387,
+  "apart": [
+   0.0,
+   0.806,
+   0.702
+  ],
+  "about": "Cross-head screw."
+ },
+ {
+  "id": "screw_m2",
+  "label": "Camera screw",
+  "group": "Screws",
+  "position": [
+   0.0598,
+   2.0142,
+   0.0633
+  ],
+  "labelAt": [
+   0.0,
+   0.0936,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.0387,
+  "apart": [
+   0.0,
+   0.806,
+   0.702
+  ],
+  "about": "Cross-head screw."
+ },
+ {
+  "id": "screw_m3",
+  "label": "Camera screw",
+  "group": "Screws",
+  "position": [
+   0.3042,
+   2.1514,
+   0.0633
+  ],
+  "labelAt": [
+   0.0,
+   0.0936,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.0387,
+  "apart": [
+   0.0,
+   0.806,
+   0.702
+  ],
+  "about": "Cross-head screw."
+ },
+ {
+  "id": "screw_s1",
+  "label": "Speaker screw",
+  "group": "Screws",
+  "position": [
+   0.1482,
+   0.7844,
+   0.0376
+  ],
+  "labelAt": [
+   0.0,
+   0.0936,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.0312,
+  "apart": [
+   0.0,
+   -0.052,
+   0.52
+  ],
+  "about": "Cross-head screw."
+ },
+ {
+  "id": "screw_s2",
+  "label": "Speaker screw",
+  "group": "Screws",
+  "position": [
+   0.3926,
+   0.7844,
+   0.0376
+  ],
+  "labelAt": [
+   0.0,
+   0.0936,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.0312,
+  "apart": [
+   0.0,
+   -0.052,
+   0.52
+  ],
+  "about": "Cross-head screw."
+ },
+ {
+  "id": "screw_s3",
+  "label": "Speaker screw",
+  "group": "Screws",
+  "position": [
+   0.1456,
+   0.5478,
+   0.0376
+  ],
+  "labelAt": [
+   0.0,
+   0.0936,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.0312,
+  "apart": [
+   0.0,
+   -0.052,
+   0.52
+  ],
+  "about": "Cross-head screw."
+ },
+ {
+  "id": "screw_h1",
+  "label": "Haptic screw",
+  "group": "Screws",
+  "position": [
+   -0.403,
+   0.7454,
+   0.0355
+  ],
+  "labelAt": [
+   0.0,
+   0.0936,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.0311,
+  "apart": [
+   0.0,
+   -0.052,
+   0.52
+  ],
+  "about": "Cross-head screw."
+ },
+ {
+  "id": "screw_h2",
+  "label": "Haptic screw",
+  "group": "Screws",
+  "position": [
+   -0.1287,
+   0.7454,
+   0.0355
+  ],
+  "labelAt": [
+   0.0,
+   0.0936,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.0311,
+  "apart": [
+   0.0,
+   -0.052,
+   0.52
+  ],
+  "about": "Cross-head screw."
+ },
+ {
+  "id": "screw_d1",
+  "label": "Port screw",
+  "group": "Screws",
+  "position": [
+   -0.0884,
+   0.5738,
+   0.0383
+  ],
+  "labelAt": [
+   0.0,
+   0.0936,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.0312,
+  "apart": [
+   0.0,
+   -0.39,
+   0.416
+  ],
+  "about": "Cross-head screw."
+ },
+ {
+  "id": "screw_d2",
+  "label": "Port screw",
+  "group": "Screws",
+  "position": [
+   0.0884,
+   0.5738,
+   0.0383
+  ],
+  "labelAt": [
+   0.0,
+   0.0936,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.0312,
+  "apart": [
+   0.0,
+   -0.39,
+   0.416
+  ],
+  "about": "Cross-head screw."
+ },
+ {
+  "id": "new_screen",
+  "label": "New screen",
+  "group": "Tools",
+  "position": [
+   1.0837,
+   0.0117,
+   0.325
+  ],
+  "labelAt": [
+   0.4503,
+   1.0353,
+   -0.0028
+  ],
+  "centre": [
+   0.4503,
+   0.0,
+   -0.0028
+  ],
+  "size": 1.9146,
+  "about": "Glass, panel and cables in one, with a fresh seal."
+ },
+ {
+  "id": "new_battery",
+  "label": "New battery",
+  "group": "Tools",
+  "position": [
+   2.392,
+   0.026,
+   0.104
+  ],
+  "labelAt": [
+   0.0,
+   0.5598,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.9635,
+  "about": "Same model as the old one. Arrives nearly empty."
+ },
+ {
+  "id": "new_battery_plug",
+  "label": "New battery's plug",
+  "group": "Tools",
+  "position": [
+   2.1944,
+   0.4818,
+   0.0994
+  ],
+  "labelAt": [
+   -0.0933,
+   0.0975,
+   0.0088
+  ],
+  "centre": [
+   -0.0933,
+   -0.0271,
+   0.0088
+  ],
+  "size": 0.1866,
+  "about": "Folded back so it can't touch the board too early."
+ },
+ {
+  "id": "charging_cable",
+  "label": "Charging cable",
+  "group": "Tools",
+  "position": [
+   0.9184,
+   0.741,
+   -1.0387
+  ],
+  "labelAt": [
+   0.9782,
+   -0.1022,
+   -0.6233
+  ],
+  "centre": [
+   0.9782,
+   -0.46,
+   -0.6233
+  ],
+  "size": 1.8226,
+  "about": "USB-C cable on a power bank."
+ },
+ {
+  "id": "screw_dish",
+  "label": "Magnetic screw dish",
+  "group": "Tools",
+  "position": [
+   0.0,
+   0.052,
+   1.04
+  ],
+  "labelAt": [
+   0.0,
+   0.1294,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.6656,
+  "about": "Stops tiny screws rolling away."
+ },
+ {
+  "id": "battery_tray",
+  "label": "Metal battery tray",
+  "group": "Tools",
+  "position": [
+   -2.444,
+   0.0728,
+   0.156
+  ],
+  "labelAt": [
+   0.0,
+   0.1508,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 1.339,
+  "about": "A safe place for a damaged battery."
+ },
+ {
+  "id": "stand",
+  "label": "Repair stand",
+  "group": "Tools",
+  "position": [
+   0.0,
+   0.6695,
+   -0.0
+  ],
+  "labelAt": [
+   0.0,
+   0.7475,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 1.612,
+  "about": "Holds the phone up so you can reach both sides."
+ },
+ {
+  "id": "clamp_left",
+  "label": "Stand clamp",
+  "group": "Tools",
+  "position": [
+   -0.6689,
+   1.32,
+   0.0533
+  ],
+  "labelAt": [
+   0.0,
+   0.234,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.4095,
+  "about": "Rubber pads grip the frame without marking it."
+ },
+ {
+  "id": "clamp_right",
+  "label": "Stand clamp",
+  "group": "Tools",
+  "position": [
+   0.6689,
+   1.32,
+   0.0533
+  ],
+  "labelAt": [
+   0.0,
+   0.234,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 0.4095,
+  "about": "Rubber pads grip the frame without marking it."
+ },
+ {
+  "id": "mat",
+  "label": "Repair mat",
+  "group": "Room",
+  "position": [
+   0.0,
+   -0.0192,
+   0.156
+  ],
+  "labelAt": [
+   0.0,
+   0.0978,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 6.76,
+  "about": "Heatproof silicone, printed with a 1 cm grid."
+ },
+ {
+  "id": "bench",
+  "label": "Workbench",
+  "group": "Room",
+  "position": [
+   0.0,
+   -0.247,
+   0.26
+  ],
+  "labelAt": [
+   0.0,
+   0.286,
+   0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 23.4,
+  "about": "Solid oak top."
+ }
+]
