@@ -1,0 +1,42 @@
+@import "tailwindcss";
+@import "@fontsource-variable/schibsted-grotesk";
+
+/* Every colour in the app comes from here. The 3D stage reads these too (src/scene/colors.ts). */
+@theme static {
+  --color-page: #eef2f6;
+  --color-panel: #ffffff;
+  --color-line: #d3dbe5;
+  --color-ink: #16202e;
+  --color-muted: #55647a;
+  --color-accent: #2456e6;
+  --color-accent-dark: #1b43b8;
+  --color-accent-tint: #e9effd;
+  --color-fault: #d92d3a;
+  --color-done: #0b8a5f;
+
+  --font-sans: "Schibsted Grotesk Variable", system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--color-page);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+/* Fills while a part is being held. Duration comes from HOLD_MS in Part.tsx. */
+@keyframes hold-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
