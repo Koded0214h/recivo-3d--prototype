@@ -39,8 +39,14 @@ export type Part = {
   centre?: Vec3;
   /** Longest side. */
   size?: number;
+  /** Its close-up is taken from behind, e.g. the back of a phone. */
+  fromBehind?: boolean;
   /** How far the part moves in the pulled-apart view. */
   apart?: Vec3;
+  /** Moves and turns along with this part until the job is pulled apart, e.g. the glass on a screen. */
+  fixedTo?: string;
+  /** How it's turned to begin with, in full turns around x, y, z. For spares lying on the bench. */
+  startTurn?: Vec3;
   /** How water moves once it shows. */
   water?:
     /** One drop falling this far, over and over. */
@@ -61,6 +67,9 @@ export type Interaction = {
   target: string;
   /** For drag steps: the part being dragged onto `target`. Without it, `target` itself is pulled out. */
   source?: string;
+
+  /** For drag steps: how far the part comes towards the camera on the way, to clear what's around it. */
+  lift?: number;
 
   hint: string;
   /** Said once the step is done. */
@@ -88,7 +97,7 @@ export type Trade = {
   /** Model file. Without one, parts are drawn as placeholder shapes. */
   model?: string;
   /** Room built in code around the model. */
-  room?: "kitchen";
+  room?: "kitchen" | "workshop";
   /** Camera for the pulled-apart view. Trades without it don't offer that view. */
   apartView?: View;
   parts: Part[];

@@ -10,6 +10,7 @@ import { ModelProvider } from "./Model";
 import { Part } from "./Part";
 import { LabelTracker, PartLabel } from "./PartLabel";
 import { PartShape } from "./PartShape";
+import { Workshop } from "./Workshop";
 
 const { ACTION } = CameraControlsImpl;
 const GESTURE = { tap: "Tap", tap_hold: "Hold", drag: "Drag" };
@@ -30,11 +31,11 @@ type Props = {
 
 const add = (a: Vec3, b: Vec3): Vec3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 
-/** Close-up of one piece, from the front. */
+/** Close-up of one piece, from the front unless its good side is the back. */
 function closeUp(part: PartData): View {
   const at = add(add(part.position, part.apart ?? NONE), part.centre ?? NONE);
   const distance = 0.5 + (part.size ?? 1) * 1.9;
-  return { from: add(at, [distance * 0.3, distance * 0.22, distance * 0.93]), at };
+  return { from: add(at, [distance * 0.3, distance * 0.22, distance * (part.fromBehind ? -0.93 : 0.93)]), at };
 }
 
 export function Stage({ trade, done, dispatch, apart, picked, onPick, onReady }: Props) {
@@ -47,6 +48,7 @@ export function Stage({ trade, done, dispatch, apart, picked, onPick, onReady }:
   const source = step?.source && trade.parts.find((p) => p.id === step.source);
   const target = step?.type === "drag" && trade.parts.find((p) => p.id === step.target);
   // A new part goes to its target's original place, even if the old part has since been moved away.
+  const slotTurn = (target && target.startTurn) || NONE;
   const slot = target ? (step?.source ? target.position : states[target.id].position) : null;
 
   const labelled = trade.parts.find((p) => p.id === (step ? partToUse(step) : picked));
@@ -65,16 +67,20 @@ export function Stage({ trade, done, dispatch, apart, picked, onPick, onReady }:
     <>
       {trade.parts.map(
         (part) =>
-          states[part.id].visible && (
+          // Pulled apart, every piece on the list is there, whatever the job has done so far.
+          (states[part.id].visible || (apart && !part.passive)) && (
             <Part
               key={part.id}
               part={part}
               position={apart ? add(part.position, part.apart ?? NONE) : states[part.id].position}
-              turns={apart ? NONE : states[part.id].turns}
+              turns={apart ? (part.startTurn ?? NONE) : states[part.id].turns}
               // Hidden rather than removed, so water carries on where it was afterwards.
               shown={!apart || !part.passive}
               step={step}
               slot={slot}
+              slotTurn={slotTurn}
+              // Pulled apart, it only stays with its leader if it has no place of its own.
+              leader={apart && part.apart ? undefined : trade.parts.find((p) => p.id === part.fixedTo)}
               reducedMotion={reducedMotion}
               picked={apart && picked === part.id}
               onPick={apart ? onPick : undefined}
@@ -85,7 +91,9 @@ export function Stage({ trade, done, dispatch, apart, picked, onPick, onReady }:
       )}
       {source && slot && (
         <group position={slot} rotation={source.rotation}>
-          <PartShape part={source} ghost />
+          <group rotation={slotTurn.map((t) => t * Math.PI * 2) as Vec3}>
+            <PartShape part={source} ghost />
+          </group>
         </group>
       )}
       {labelled && <LabelTracker label={label} part={labelled} />}
@@ -106,6 +114,7 @@ export function Stage({ trade, done, dispatch, apart, picked, onPick, onReady }:
             <RealLights />
             <ModelProvider url={trade.model} onReady={onReady}>
               {trade.room === "kitchen" && <Kitchen model={trade.model} />}
+              {trade.room === "workshop" && <Workshop />}
               {parts}
             </ModelProvider>
           </Suspense>

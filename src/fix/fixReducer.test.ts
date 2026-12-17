@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { trades } from "../trades";
+import { phone } from "../trades/phone";
 import { plumbing } from "../trades/plumbing";
 import { currentStep, fixReducer, initialState, partStates, partToUse, type FixState } from "./fixReducer";
 
@@ -57,6 +58,39 @@ describe("partStates", () => {
   });
 });
 
+describe("phone job", () => {
+  const after = (id: string) => partStates(phone, phone.interactions.findIndex((s) => s.id === id) + 1);
+  const start = partStates(phone, 0);
+
+  it("turns a spare to match the slot it goes in", () => {
+    expect(start.new_screen.turns).not.toEqual([0, 0, 0]);
+    expect(after("connect_screen").new_screen.turns).toEqual(after("open_screen").display.turns);
+    expect(after("fit_battery").new_battery.turns).toEqual([0, 0, 0]);
+  });
+
+  it("ends with the new parts where the old ones were, and everything screwed back in", () => {
+    const end = after("power_on");
+    expect(end.new_screen).toEqual(start.display);
+    expect(end.new_battery).toEqual(start.battery);
+    for (const id of ["conn_cover", "screw_p1", "screw_p2", "screw_c1", "screw_c2", "screw_c3"]) {
+      expect(end[id]).toEqual(start[id]);
+    }
+    expect(end.new_battery_plug.turns).toEqual(start.battery_plug.turns);
+  });
+
+  it("stays dark until the last step", () => {
+    expect(after("try_power").screen_lit.visible).toBe(false);
+    expect(after("connect_charger").screen_lit.visible).toBe(false);
+    expect(after("power_on").screen_lit.visible).toBe(true);
+  });
+
+  it("cuts the power before the screen comes off, and restores it after the new one is on", () => {
+    const order = phone.interactions.map((s) => s.id);
+    expect(order.indexOf("unplug_battery")).toBeLessThan(order.indexOf("remove_screen"));
+    expect(order.indexOf("connect_screen")).toBeLessThan(order.indexOf("plug_battery"));
+  });
+});
+
 describe.each(trades)("$name config", (trade) => {
   const ids = trade.parts.map((p) => p.id);
 
@@ -69,10 +103,12 @@ describe.each(trades)("$name config", (trade) => {
         ...(s.shows ?? []),
         ...(s.hides ?? []),
         ...Object.keys(s.moves ?? {}),
+        ...Object.keys(s.turns ?? {}),
       ];
       for (const id of used) expect(ids).toContain(id);
       if (s.source) expect(s.type).toBe("drag");
     }
+    for (const p of trade.parts) if (p.fixedTo) expect(ids).toContain(p.fixedTo);
   });
 
   it("can be finished using parts that are visible and clickable", () => {

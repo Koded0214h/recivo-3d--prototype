@@ -1,7 +1,7 @@
 import type { CameraControls } from "@react-three/drei";
 import { useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Plane, Raycaster, Vector2, Vector3, type Group } from "three";
+import { Euler, Plane, Quaternion, Raycaster, Vector2, Vector3, type Group } from "three";
 import { partToUse, type FixAction } from "../fix/fixReducer";
 import type { Interaction, Part as PartData, Vec3 } from "../trades/types";
 import { PartShape } from "./PartShape";
@@ -14,6 +14,9 @@ const PRESS_SLOP = 8;
 const SNAP_DISTANCE = 0.45;
 /** How far a part must be pulled before it counts as out. */
 const PULL_DISTANCE = 0.4;
+/** How far a lifted part is dragged before it's all the way up. */
+const LIFT_DISTANCE = 0.35;
+const TURN = Math.PI * 2;
 
 type Props = {
   part: PartData;
@@ -22,6 +25,10 @@ type Props = {
   step: Interaction | undefined;
   /** Where the current drag step ends, or starts if the part is being pulled out. */
   slot: Vec3 | null;
+  /** How the part is turned once it's in its slot. */
+  slotTurn: Vec3;
+  /** The part this one is fixed to, while it is. */
+  leader?: PartData;
   reducedMotion: boolean;
   shown?: boolean;
   /** Picked in the pulled-apart view. */
@@ -38,6 +45,8 @@ export function Part({
   turns,
   step,
   slot,
+  slotTurn,
+  leader,
   reducedMotion,
   shown = true,
   picked,
@@ -48,17 +57,22 @@ export function Part({
   const spin = useRef<Group>(null);
   const group = useRef<Group>(null);
   const dragTo = useRef<Vector3 | null>(null);
+  /** Where the drag is before any lift, for measuring how close it is to the slot. */
+  const dragAt = useRef<Vector3 | null>(null);
   const endGesture = useRef<(() => void) | null>(null);
   // Only places the part on mount; useFrame moves it from there.
   /** Seconds since the part appeared. */
   const age = useRef(0);
   const [start] = useState(position);
+  const [angles] = useState(() => new Euler(turns[0] * TURN, turns[1] * TURN, turns[2] * TURN));
+  const follow = useFollow(part, leader);
 
   const camera = useThree((s) => s.camera);
   const canvas = useThree((s) => s.gl.domElement);
   const controls = useThree((s) => s.controls) as CameraControls | null;
 
   const active = step !== undefined && partToUse(step) === part.id;
+  const led = leader !== undefined && step !== undefined && partToUse(step) === leader.id;
   const rest = useMemo(() => new Vector3(...position), [position]);
 
   useEffect(
@@ -70,17 +84,21 @@ export function Part({
   );
 
   useFrame((_, dt) => {
+    if (!group.current || !spin.current) return;
     const speed = dragTo.current ? 30 : 8;
     const amount = reducedMotion ? 1 : 1 - Math.exp(-speed * dt);
-    group.current?.position.lerp(dragTo.current ?? rest, amount);
 
-    const rotation = spin.current?.rotation;
-    if (rotation) {
-      // Slower than moving, so you can see a nut or a handle going round.
-      const step = reducedMotion ? 1 : 1 - Math.exp(-3.5 * dt);
-      rotation.x += (turns[0] * Math.PI * 2 - rotation.x) * step;
-      rotation.y += (turns[1] * Math.PI * 2 - rotation.y) * step;
-      rotation.z += (turns[2] * Math.PI * 2 - rotation.z) * step;
+    // Slower than moving, so you can see a nut or a handle going round.
+    const turning = reducedMotion ? 1 : 1 - Math.exp(-3.5 * dt);
+    // A new part turns to fit as it's carried over.
+    const to = dragTo.current && step?.source ? slotTurn : turns;
+    angles.x += (to[0] * TURN - angles.x) * turning;
+    angles.y += (to[1] * TURN - angles.y) * turning;
+    angles.z += (to[2] * TURN - angles.z) * turning;
+
+    if (!follow(group.current, spin.current, angles, amount)) {
+      group.current.position.lerp(dragTo.current ?? rest, amount);
+      spin.current.rotation.copy(angles);
     }
     if (part.water && spin.current) {
       age.current += dt;
@@ -109,8 +127,12 @@ export function Part({
     const offset = origin.sub(grabbed);
 
     return (px: number, py: number) => {
-      const at = fromPointer(px, py);
-      if (at) dragTo.current = at.add(offset);
+      const at = fromPointer(px, py)?.add(offset);
+      if (!at) return;
+      dragAt.current = at.clone();
+      const toCamera = camera.position.clone().sub(at);
+      const lift = (step?.lift ?? 0) * Math.min(1, at.distanceTo(slotAt) / LIFT_DISTANCE);
+      dragTo.current = at.add(toCamera.setLength(lift));
     };
   }
 
@@ -147,7 +169,7 @@ export function Part({
     };
     const onUp = (ev: PointerEvent) => {
       if (ev.pointerId !== pointerId) return;
-      const droppedAt = dragTo.current;
+      const droppedAt = dragAt.current;
       end();
       if (ev.type === "pointercancel") return;
       if (!moved) onPick ? onPick(part.id) : dispatch({ type: "act", gesture: "tap", part: part.id });
@@ -163,6 +185,7 @@ export function Part({
       window.removeEventListener("pointerup", onUp);
       window.removeEventListener("pointercancel", onUp);
       dragTo.current = null;
+      dragAt.current = null;
       endGesture.current = null;
       canvas.style.cursor = "";
       if (drag && controls) controls.enabled = true;
@@ -175,7 +198,8 @@ export function Part({
   }
 
   // Parts without handlers are skipped by the raycaster, so clicks pass through them.
-  const handlers = part.passive
+  // That's also how a tap on the glass of a screen reaches the screen.
+  const handlers = part.passive || (leader && !active)
     ? {}
     : {
         onPointerDown,
@@ -191,7 +215,7 @@ export function Part({
   return (
     <group ref={group} name={part.id} visible={shown} position={start} rotation={part.rotation} {...handlers}>
       <group ref={spin}>
-        <PartShape part={part} active={active || picked} />
+        <PartShape part={part} active={active || led || picked} />
       </group>
       {active && part.hitSize && (
         <mesh>
@@ -201,4 +225,50 @@ export function Part({
       )}
     </group>
   );
+}
+
+/**
+ * Keeps a part in place on the one it's fixed to, however that one is moved or turned.
+ * Returns a function for useFrame that says whether it placed the part.
+ */
+function useFollow(part: PartData, leader: PartData | undefined) {
+  const scene = useThree((s) => s.scene);
+  const [memo] = useState(() => ({
+    following: leader !== undefined,
+    /** From 1 to 0 while the part flies back to its leader from the pulled-apart view. */
+    away: 0,
+    at: new Vector3(),
+    turn: new Quaternion(),
+    from: new Vector3(),
+    fromTurn: new Quaternion(),
+  }));
+
+  return (group: Group, spin: Group, angles: Euler, amount: number) => {
+    const lead = leader && scene.getObjectByName(leader.id);
+    if (!lead) {
+      // Carry on from however the leader had turned it.
+      if (memo.following) angles.setFromQuaternion(spin.quaternion);
+      memo.following = false;
+      return false;
+    }
+    const { at, turn, from, fromTurn } = memo;
+    const leadTurn = lead.children[0].quaternion;
+    at.set(...part.position)
+      .sub(from.set(...leader.position))
+      .applyQuaternion(leadTurn)
+      .add(lead.position);
+    turn.setFromEuler(angles).premultiply(leadTurn);
+
+    if (!memo.following) memo.away = 1;
+    memo.following = true;
+    memo.away *= 1 - amount;
+    if (memo.away < 0.001) memo.away = 0;
+    if (memo.away) {
+      at.lerp(group.position, 1 - amount);
+      turn.slerp(fromTurn.copy(spin.quaternion), 1 - amount);
+    }
+    group.position.copy(at);
+    spin.quaternion.copy(turn);
+    return true;
+  };
 }

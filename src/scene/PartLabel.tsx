@@ -31,11 +31,16 @@ export function LabelTracker({ label, part }: { label: RefObject<HTMLDivElement 
   useFrame(({ scene, camera, size }) => {
     const object = scene.getObjectByName(part.id);
     if (!object || !label.current) return;
+    // A spare that starts out lying down keeps its label at its own top edge.
+    const frame = part.startTurn ? object.children[0] : object;
     at.set(...(part.labelAt ?? [0, 0.3, 0]))
-      .applyMatrix4(object.matrixWorld)
+      .applyMatrix4(frame.matrixWorld)
       .project(camera);
-    const x = ((at.x + 1) / 2) * size.width;
-    const y = ((1 - at.y) / 2) * size.height;
+    // Stays on the stage, even when the part is near its edge.
+    const inside = (n: number, length: number, label: number) =>
+      Math.max(label / 2 + 8, Math.min(length - label / 2 - 8, n));
+    const x = inside(((at.x + 1) / 2) * size.width, size.width, label.current.offsetWidth);
+    const y = inside(((1 - at.y) / 2) * size.height, size.height, label.current.offsetHeight);
     label.current.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
   });
   return null;

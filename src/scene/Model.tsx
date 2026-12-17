@@ -4,6 +4,7 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactNode
 import { type Material, type Matrix4, type BufferGeometry, Mesh, type Object3D } from "three";
 import type { Part } from "../trades/types";
 import { ACCENT } from "./colors";
+import { finish } from "./finish";
 
 const Nodes = createContext<Record<string, Object3D>>({});
 
@@ -52,7 +53,7 @@ export function ModelPiece({ part, active, ghost }: { part: Part; active?: boole
       matrix.elements[12] -= x;
       matrix.elements[13] -= y;
       matrix.elements[14] -= z;
-      out.push({ geometry: child.geometry, material: child.material, matrix });
+      out.push({ geometry: child.geometry, material: finish(child.material), matrix });
     });
     return out;
   }, [node, part]);
@@ -64,11 +65,12 @@ export function ModelPiece({ part, active, ghost }: { part: Part; active?: boole
       material={ghost ? undefined : material}
       matrix={matrix}
       matrixAutoUpdate={false}
-      castShadow={!ghost && !part.passive}
+      castShadow={!ghost && !part.passive && !(material as Material).transparent}
       receiveShadow={!ghost}
     >
       {ghost && <meshStandardMaterial color={ACCENT} transparent opacity={0.35} depthWrite={false} />}
-      {active && <Outlines color={ACCENT} thickness={2.5 * window.devicePixelRatio} angle={0} toneMapped={false} />}
+      {/* Clear glass would show the outline's inside. */}
+      {active && !(material as Material).transparent && <Outlines color={ACCENT} thickness={2.5 * window.devicePixelRatio} angle={0} toneMapped={false} />}
     </mesh>
   ));
 }
