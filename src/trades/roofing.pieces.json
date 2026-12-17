@@ -1,0 +1,3345 @@
+[
+ {
+  "id": "sheet_1",
+  "label": "Roof sheet",
+  "group": "Roof sheets",
+  "position": [
+   -2.0,
+   3.332,
+   0.9946
+  ],
+  "labelAt": [
+   -0.0,
+   0.0875,
+   -0.0
+  ],
+  "centre": [
+   -0.0,
+   0.0169,
+   0.0068
+  ],
+  "size": 2.05,
+  "rotation": [
+   0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   0.775,
+   0.125
+  ],
+  "about": "Zinc sheet. Each one laps over the next so rain can't get between them."
+ },
+ {
+  "id": "sheet_2",
+  "label": "Roof sheet",
+  "group": "Roof sheets",
+  "position": [
+   -1.0,
+   3.3332,
+   0.9951
+  ],
+  "labelAt": [
+   -0.0,
+   0.0875,
+   -0.0
+  ],
+  "centre": [
+   -0.0,
+   0.0169,
+   0.0068
+  ],
+  "size": 2.05,
+  "rotation": [
+   0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   0.775,
+   0.125
+  ],
+  "about": "Zinc sheet. Each one laps over the next so rain can't get between them."
+ },
+ {
+  "id": "sheet_3",
+  "label": "Roof sheet",
+  "group": "Roof sheets",
+  "position": [
+   1.0,
+   3.3344,
+   0.9956
+  ],
+  "labelAt": [
+   -0.0,
+   0.0875,
+   -0.0
+  ],
+  "centre": [
+   -0.0,
+   0.0169,
+   0.0068
+  ],
+  "size": 2.05,
+  "rotation": [
+   0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   0.775,
+   0.125
+  ],
+  "about": "Zinc sheet. Each one laps over the next so rain can't get between them."
+ },
+ {
+  "id": "sheet_4",
+  "label": "Roof sheet",
+  "group": "Roof sheets",
+  "position": [
+   2.0,
+   3.3355,
+   0.996
+  ],
+  "labelAt": [
+   -0.0,
+   0.0875,
+   -0.0
+  ],
+  "centre": [
+   -0.0,
+   0.0169,
+   0.0068
+  ],
+  "size": 2.05,
+  "rotation": [
+   0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   0.775,
+   0.125
+  ],
+  "about": "Zinc sheet. Each one laps over the next so rain can't get between them."
+ },
+ {
+  "id": "damaged_sheet",
+  "label": "Rusted sheet",
+  "group": "Roof sheets",
+  "position": [
+   0.0,
+   3.3367,
+   0.9965
+  ],
+  "labelAt": [
+   -0.0,
+   0.1473,
+   -0.0
+  ],
+  "centre": [
+   -0.0,
+   0.0347,
+   0.014
+  ],
+  "size": 2.05,
+  "rotation": [
+   0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   0.775,
+   0.125
+  ],
+  "about": "Rusted right through. Rain comes in at the hole."
+ },
+ {
+  "id": "new_sheet",
+  "label": "New sheet",
+  "group": "Roof sheets",
+  "position": [
+   1.6,
+   3.3456,
+   1.108
+  ],
+  "labelAt": [
+   -0.0,
+   0.0875,
+   -0.0
+  ],
+  "centre": [
+   -0.0,
+   0.0169,
+   0.0068
+  ],
+  "size": 2.05,
+  "rotation": [
+   0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   1.2,
+   0.5
+  ],
+  "about": "Same profile as the old one, so the ribs fit together."
+ },
+ {
+  "id": "back_sheet_1",
+  "label": "Back roof sheet",
+  "group": "Roof sheets",
+  "position": [
+   -2.0,
+   3.332,
+   -0.9946
+  ],
+  "labelAt": [
+   0.0,
+   0.0875,
+   -0.0
+  ],
+  "centre": [
+   0.0,
+   0.0169,
+   -0.0068
+  ],
+  "size": 2.05,
+  "rotation": [
+   -0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   0.775,
+   -0.425
+  ],
+  "about": "Covers the back of the house."
+ },
+ {
+  "id": "back_sheet_2",
+  "label": "Back roof sheet",
+  "group": "Roof sheets",
+  "position": [
+   -1.0,
+   3.3332,
+   -0.9951
+  ],
+  "labelAt": [
+   0.0,
+   0.0875,
+   -0.0
+  ],
+  "centre": [
+   0.0,
+   0.0169,
+   -0.0068
+  ],
+  "size": 2.05,
+  "rotation": [
+   -0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   0.775,
+   -0.425
+  ],
+  "about": "Covers the back of the house."
+ },
+ {
+  "id": "back_sheet_3",
+  "label": "Back roof sheet",
+  "group": "Roof sheets",
+  "position": [
+   0.0,
+   3.3344,
+   -0.9956
+  ],
+  "labelAt": [
+   0.0,
+   0.0875,
+   -0.0
+  ],
+  "centre": [
+   0.0,
+   0.0169,
+   -0.0068
+  ],
+  "size": 2.05,
+  "rotation": [
+   -0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   0.775,
+   -0.425
+  ],
+  "about": "Covers the back of the house."
+ },
+ {
+  "id": "back_sheet_4",
+  "label": "Back roof sheet",
+  "group": "Roof sheets",
+  "position": [
+   1.0,
+   3.3355,
+   -0.996
+  ],
+  "labelAt": [
+   0.0,
+   0.0875,
+   -0.0
+  ],
+  "centre": [
+   0.0,
+   0.0169,
+   -0.0068
+  ],
+  "size": 2.05,
+  "rotation": [
+   -0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   0.775,
+   -0.425
+  ],
+  "about": "Covers the back of the house."
+ },
+ {
+  "id": "back_sheet_5",
+  "label": "Back roof sheet",
+  "group": "Roof sheets",
+  "position": [
+   2.0,
+   3.3367,
+   -0.9965
+  ],
+  "labelAt": [
+   0.0,
+   0.0875,
+   -0.0
+  ],
+  "centre": [
+   0.0,
+   0.0169,
+   -0.0068
+  ],
+  "size": 2.05,
+  "rotation": [
+   -0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   0.775,
+   -0.425
+  ],
+  "about": "Covers the back of the house."
+ },
+ {
+  "id": "ridge_cap_1",
+  "label": "Ridge cap",
+  "group": "Roof sheets",
+  "position": [
+   -1.7,
+   3.785,
+   -0.0
+  ],
+  "labelAt": [
+   0.0,
+   0.079,
+   -0.0
+  ],
+  "centre": [
+   0.0,
+   -0.0382,
+   -0.0
+  ],
+  "size": 1.775,
+  "apart": [
+   0.0,
+   1.35,
+   -0.0
+  ],
+  "about": "Folded strip that covers the gap where the two slopes meet."
+ },
+ {
+  "id": "ridge_cap_2",
+  "label": "Ridge cap",
+  "group": "Roof sheets",
+  "position": [
+   0.0,
+   3.785,
+   -0.0
+  ],
+  "labelAt": [
+   0.0,
+   0.0805,
+   -0.0
+  ],
+  "centre": [
+   0.0,
+   -0.0367,
+   -0.0
+  ],
+  "size": 1.775,
+  "apart": [
+   0.0,
+   1.35,
+   -0.0
+  ],
+  "about": "Folded strip that covers the gap where the two slopes meet."
+ },
+ {
+  "id": "ridge_cap_3",
+  "label": "Ridge cap",
+  "group": "Roof sheets",
+  "position": [
+   1.7,
+   3.785,
+   -0.0
+  ],
+  "labelAt": [
+   0.0,
+   0.082,
+   -0.0
+  ],
+  "centre": [
+   0.0,
+   -0.0352,
+   -0.0
+  ],
+  "size": 1.775,
+  "apart": [
+   0.0,
+   1.35,
+   -0.0
+  ],
+  "about": "Folded strip that covers the gap where the two slopes meet."
+ },
+ {
+  "id": "screw_bottom_1",
+  "label": "Roof screw, bottom row",
+  "group": "Screws and washers",
+  "position": [
+   -0.25,
+   3.0659,
+   1.7769
+  ],
+  "labelAt": [
+   -0.0,
+   0.0619,
+   -0.0
+  ],
+  "centre": [
+   -0.0,
+   -0.0327,
+   -0.0132
+  ],
+  "size": 0.0944,
+  "rotation": [
+   0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   1.225,
+   0.3
+  ],
+  "about": "Goes through the rib of the sheet into the timber below."
+ },
+ {
+  "id": "washer_bottom_1",
+  "label": "Rubber washer, bottom row",
+  "group": "Screws and washers",
+  "position": [
+   -0.25,
+   3.0659,
+   1.7769
+  ],
+  "labelAt": [
+   0.0,
+   0.0513,
+   -0.0
+  ],
+  "centre": [
+   0.0,
+   -0.001,
+   -0.0004
+  ],
+  "size": 0.0305,
+  "rotation": [
+   0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   1.025,
+   0.2125
+  ],
+  "about": "Seals the screw hole so it doesn't leak."
+ },
+ {
+  "id": "screw_bottom_2",
+  "label": "Roof screw, bottom row",
+  "group": "Screws and washers",
+  "position": [
+   0.0,
+   3.0659,
+   1.7769
+  ],
+  "labelAt": [
+   -0.0,
+   0.0619,
+   -0.0
+  ],
+  "centre": [
+   -0.0,
+   -0.0327,
+   -0.0132
+  ],
+  "size": 0.0944,
+  "rotation": [
+   0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   1.225,
+   0.3
+  ],
+  "about": "Goes through the rib of the sheet into the timber below."
+ },
+ {
+  "id": "washer_bottom_2",
+  "label": "Rubber washer, bottom row",
+  "group": "Screws and washers",
+  "position": [
+   0.0,
+   3.0659,
+   1.7769
+  ],
+  "labelAt": [
+   0.0,
+   0.0513,
+   -0.0
+  ],
+  "centre": [
+   0.0,
+   -0.001,
+   -0.0004
+  ],
+  "size": 0.0305,
+  "rotation": [
+   0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   1.025,
+   0.2125
+  ],
+  "about": "Seals the screw hole so it doesn't leak."
+ },
+ {
+  "id": "screw_bottom_3",
+  "label": "Roof screw, bottom row",
+  "group": "Screws and washers",
+  "position": [
+   0.25,
+   3.0659,
+   1.7769
+  ],
+  "labelAt": [
+   -0.0,
+   0.0619,
+   -0.0
+  ],
+  "centre": [
+   -0.0,
+   -0.0327,
+   -0.0132
+  ],
+  "size": 0.0944,
+  "rotation": [
+   0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   1.225,
+   0.3
+  ],
+  "about": "Goes through the rib of the sheet into the timber below."
+ },
+ {
+  "id": "washer_bottom_3",
+  "label": "Rubber washer, bottom row",
+  "group": "Screws and washers",
+  "position": [
+   0.25,
+   3.0659,
+   1.7769
+  ],
+  "labelAt": [
+   0.0,
+   0.0513,
+   -0.0
+  ],
+  "centre": [
+   0.0,
+   -0.001,
+   -0.0004
+  ],
+  "size": 0.0305,
+  "rotation": [
+   0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   1.025,
+   0.2125
+  ],
+  "about": "Seals the screw hole so it doesn't leak."
+ },
+ {
+  "id": "screw_middle_1",
+  "label": "Roof screw, middle row",
+  "group": "Screws and washers",
+  "position": [
+   -0.25,
+   3.3936,
+   0.9656
+  ],
+  "labelAt": [
+   -0.0,
+   0.0619,
+   -0.0
+  ],
+  "centre": [
+   -0.0,
+   -0.0327,
+   -0.0132
+  ],
+  "size": 0.0944,
+  "rotation": [
+   0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   1.225,
+   0.3
+  ],
+  "about": "Goes through the rib of the sheet into the timber below."
+ },
+ {
+  "id": "washer_middle_1",
+  "label": "Rubber washer, middle row",
+  "group": "Screws and washers",
+  "position": [
+   -0.25,
+   3.3936,
+   0.9656
+  ],
+  "labelAt": [
+   0.0,
+   0.0513,
+   -0.0
+  ],
+  "centre": [
+   0.0,
+   -0.001,
+   -0.0004
+  ],
+  "size": 0.0305,
+  "rotation": [
+   0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   1.025,
+   0.2125
+  ],
+  "about": "Seals the screw hole so it doesn't leak."
+ },
+ {
+  "id": "screw_middle_2",
+  "label": "Roof screw, middle row",
+  "group": "Screws and washers",
+  "position": [
+   0.0,
+   3.3936,
+   0.9656
+  ],
+  "labelAt": [
+   -0.0,
+   0.0619,
+   -0.0
+  ],
+  "centre": [
+   -0.0,
+   -0.0327,
+   -0.0132
+  ],
+  "size": 0.0944,
+  "rotation": [
+   0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   1.225,
+   0.3
+  ],
+  "about": "Goes through the rib of the sheet into the timber below."
+ },
+ {
+  "id": "washer_middle_2",
+  "label": "Rubber washer, middle row",
+  "group": "Screws and washers",
+  "position": [
+   0.0,
+   3.3936,
+   0.9656
+  ],
+  "labelAt": [
+   0.0,
+   0.0513,
+   -0.0
+  ],
+  "centre": [
+   0.0,
+   -0.001,
+   -0.0004
+  ],
+  "size": 0.0305,
+  "rotation": [
+   0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   1.025,
+   0.2125
+  ],
+  "about": "Seals the screw hole so it doesn't leak."
+ },
+ {
+  "id": "screw_middle_3",
+  "label": "Roof screw, middle row",
+  "group": "Screws and washers",
+  "position": [
+   0.25,
+   3.3936,
+   0.9656
+  ],
+  "labelAt": [
+   -0.0,
+   0.0619,
+   -0.0
+  ],
+  "centre": [
+   -0.0,
+   -0.0327,
+   -0.0132
+  ],
+  "size": 0.0944,
+  "rotation": [
+   0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   1.225,
+   0.3
+  ],
+  "about": "Goes through the rib of the sheet into the timber below."
+ },
+ {
+  "id": "washer_middle_3",
+  "label": "Rubber washer, middle row",
+  "group": "Screws and washers",
+  "position": [
+   0.25,
+   3.3936,
+   0.9656
+  ],
+  "labelAt": [
+   0.0,
+   0.0513,
+   -0.0
+  ],
+  "centre": [
+   0.0,
+   -0.001,
+   -0.0004
+  ],
+  "size": 0.0305,
+  "rotation": [
+   0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   1.025,
+   0.2125
+  ],
+  "about": "Seals the screw hole so it doesn't leak."
+ },
+ {
+  "id": "screw_top_1",
+  "label": "Roof screw, top row",
+  "group": "Screws and washers",
+  "position": [
+   -0.25,
+   3.7214,
+   0.1543
+  ],
+  "labelAt": [
+   -0.0,
+   0.0619,
+   -0.0
+  ],
+  "centre": [
+   -0.0,
+   -0.0327,
+   -0.0132
+  ],
+  "size": 0.0944,
+  "rotation": [
+   0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   1.225,
+   0.3
+  ],
+  "about": "Goes through the rib of the sheet into the timber below."
+ },
+ {
+  "id": "washer_top_1",
+  "label": "Rubber washer, top row",
+  "group": "Screws and washers",
+  "position": [
+   -0.25,
+   3.7214,
+   0.1543
+  ],
+  "labelAt": [
+   0.0,
+   0.0513,
+   -0.0
+  ],
+  "centre": [
+   0.0,
+   -0.001,
+   -0.0004
+  ],
+  "size": 0.0305,
+  "rotation": [
+   0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   1.025,
+   0.2125
+  ],
+  "about": "Seals the screw hole so it doesn't leak."
+ },
+ {
+  "id": "screw_top_2",
+  "label": "Roof screw, top row",
+  "group": "Screws and washers",
+  "position": [
+   0.0,
+   3.7214,
+   0.1543
+  ],
+  "labelAt": [
+   -0.0,
+   0.0619,
+   -0.0
+  ],
+  "centre": [
+   -0.0,
+   -0.0327,
+   -0.0132
+  ],
+  "size": 0.0944,
+  "rotation": [
+   0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   1.225,
+   0.3
+  ],
+  "about": "Goes through the rib of the sheet into the timber below."
+ },
+ {
+  "id": "washer_top_2",
+  "label": "Rubber washer, top row",
+  "group": "Screws and washers",
+  "position": [
+   0.0,
+   3.7214,
+   0.1543
+  ],
+  "labelAt": [
+   0.0,
+   0.0513,
+   -0.0
+  ],
+  "centre": [
+   0.0,
+   -0.001,
+   -0.0004
+  ],
+  "size": 0.0305,
+  "rotation": [
+   0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   1.025,
+   0.2125
+  ],
+  "about": "Seals the screw hole so it doesn't leak."
+ },
+ {
+  "id": "screw_top_3",
+  "label": "Roof screw, top row",
+  "group": "Screws and washers",
+  "position": [
+   0.25,
+   3.7214,
+   0.1543
+  ],
+  "labelAt": [
+   -0.0,
+   0.0619,
+   -0.0
+  ],
+  "centre": [
+   -0.0,
+   -0.0327,
+   -0.0132
+  ],
+  "size": 0.0944,
+  "rotation": [
+   0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   1.225,
+   0.3
+  ],
+  "about": "Goes through the rib of the sheet into the timber below."
+ },
+ {
+  "id": "washer_top_3",
+  "label": "Rubber washer, top row",
+  "group": "Screws and washers",
+  "position": [
+   0.25,
+   3.7214,
+   0.1543
+  ],
+  "labelAt": [
+   0.0,
+   0.0513,
+   -0.0
+  ],
+  "centre": [
+   0.0,
+   -0.001,
+   -0.0004
+  ],
+  "size": 0.0305,
+  "rotation": [
+   0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   1.025,
+   0.2125
+  ],
+  "about": "Seals the screw hole so it doesn't leak."
+ },
+ {
+  "id": "sheet_screws_1",
+  "label": "Roof screws",
+  "group": "Screws and washers",
+  "position": [
+   -2.0,
+   3.3309,
+   0.9942
+  ],
+  "labelAt": [
+   -0.0,
+   0.1044,
+   -0.05
+  ],
+  "centre": [
+   -0.0,
+   0.0625,
+   -0.0287
+  ],
+  "size": 1.78,
+  "rotation": [
+   0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   1.225,
+   0.3
+  ],
+  "about": "Nine screws and washers hold down each sheet."
+ },
+ {
+  "id": "sheet_screws_2",
+  "label": "Roof screws",
+  "group": "Screws and washers",
+  "position": [
+   -1.0,
+   3.3309,
+   0.9942
+  ],
+  "labelAt": [
+   -0.0,
+   0.1056,
+   -0.05
+  ],
+  "centre": [
+   -0.0,
+   0.0636,
+   -0.0282
+  ],
+  "size": 1.78,
+  "rotation": [
+   0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   1.225,
+   0.3
+  ],
+  "about": "Nine screws and washers hold down each sheet."
+ },
+ {
+  "id": "sheet_screws_3",
+  "label": "Roof screws",
+  "group": "Screws and washers",
+  "position": [
+   1.0,
+   3.3309,
+   0.9942
+  ],
+  "labelAt": [
+   -0.0,
+   0.1069,
+   -0.05
+  ],
+  "centre": [
+   -0.0,
+   0.0648,
+   -0.0277
+  ],
+  "size": 1.78,
+  "rotation": [
+   0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   1.225,
+   0.3
+  ],
+  "about": "Nine screws and washers hold down each sheet."
+ },
+ {
+  "id": "sheet_screws_4",
+  "label": "Roof screws",
+  "group": "Screws and washers",
+  "position": [
+   2.0,
+   3.3309,
+   0.9942
+  ],
+  "labelAt": [
+   -0.0,
+   0.1081,
+   -0.05
+  ],
+  "centre": [
+   -0.0,
+   0.066,
+   -0.0273
+  ],
+  "size": 1.78,
+  "rotation": [
+   0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   1.225,
+   0.3
+  ],
+  "about": "Nine screws and washers hold down each sheet."
+ },
+ {
+  "id": "cap_screw_1",
+  "label": "Ridge cap screw",
+  "group": "Screws and washers",
+  "position": [
+   -0.65,
+   3.7168,
+   0.1875
+  ],
+  "labelAt": [
+   -0.0,
+   0.0619,
+   -0.0
+  ],
+  "centre": [
+   -0.0,
+   -0.0327,
+   -0.0132
+  ],
+  "size": 0.0944,
+  "rotation": [
+   0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   1.65,
+   -0.0
+  ],
+  "about": "Holds the ridge cap down."
+ },
+ {
+  "id": "cap_screw_2",
+  "label": "Ridge cap screw",
+  "group": "Screws and washers",
+  "position": [
+   -0.15,
+   3.7168,
+   0.1875
+  ],
+  "labelAt": [
+   -0.0,
+   0.0619,
+   -0.0
+  ],
+  "centre": [
+   -0.0,
+   -0.0327,
+   -0.0132
+  ],
+  "size": 0.0944,
+  "rotation": [
+   0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   1.65,
+   -0.0
+  ],
+  "about": "Holds the ridge cap down."
+ },
+ {
+  "id": "cap_screw_3",
+  "label": "Ridge cap screw",
+  "group": "Screws and washers",
+  "position": [
+   0.4,
+   3.7168,
+   0.1875
+  ],
+  "labelAt": [
+   -0.0,
+   0.0619,
+   -0.0
+  ],
+  "centre": [
+   -0.0,
+   -0.0327,
+   -0.0132
+  ],
+  "size": 0.0944,
+  "rotation": [
+   0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   1.65,
+   -0.0
+  ],
+  "about": "Holds the ridge cap down."
+ },
+ {
+  "id": "cap_screw_4",
+  "label": "Ridge cap screw",
+  "group": "Screws and washers",
+  "position": [
+   -0.65,
+   3.7168,
+   -0.1875
+  ],
+  "labelAt": [
+   -0.0,
+   0.0619,
+   -0.0
+  ],
+  "centre": [
+   -0.0,
+   -0.0327,
+   0.0132
+  ],
+  "size": 0.0944,
+  "rotation": [
+   -0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   1.65,
+   -0.0
+  ],
+  "about": "Holds the ridge cap down."
+ },
+ {
+  "id": "cap_screw_5",
+  "label": "Ridge cap screw",
+  "group": "Screws and washers",
+  "position": [
+   -0.15,
+   3.7168,
+   -0.1875
+  ],
+  "labelAt": [
+   -0.0,
+   0.0619,
+   -0.0
+  ],
+  "centre": [
+   -0.0,
+   -0.0327,
+   0.0132
+  ],
+  "size": 0.0944,
+  "rotation": [
+   -0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   1.65,
+   -0.0
+  ],
+  "about": "Holds the ridge cap down."
+ },
+ {
+  "id": "cap_screw_6",
+  "label": "Ridge cap screw",
+  "group": "Screws and washers",
+  "position": [
+   0.4,
+   3.7168,
+   -0.1875
+  ],
+  "labelAt": [
+   -0.0,
+   0.0619,
+   -0.0
+  ],
+  "centre": [
+   -0.0,
+   -0.0327,
+   0.0132
+  ],
+  "size": 0.0944,
+  "rotation": [
+   -0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   1.65,
+   -0.0
+  ],
+  "about": "Holds the ridge cap down."
+ },
+ {
+  "id": "cap_screws_1",
+  "label": "Ridge cap screws",
+  "group": "Screws and washers",
+  "position": [
+   -1.7,
+   3.785,
+   -0.0
+  ],
+  "labelAt": [
+   -0.125,
+   -0.0076,
+   -0.0
+  ],
+  "centre": [
+   -0.125,
+   -0.0664,
+   -0.0
+  ],
+  "size": 1.0762,
+  "apart": [
+   0.0,
+   1.65,
+   -0.0
+  ],
+  "about": "Hold the ridge cap down on both sides."
+ },
+ {
+  "id": "cap_screws_3",
+  "label": "Ridge cap screws",
+  "group": "Screws and washers",
+  "position": [
+   1.7,
+   3.785,
+   -0.0
+  ],
+  "labelAt": [
+   -0.125,
+   -0.0076,
+   -0.0
+  ],
+  "centre": [
+   -0.125,
+   -0.0664,
+   -0.0
+  ],
+  "size": 1.0762,
+  "apart": [
+   0.0,
+   1.65,
+   -0.0
+  ],
+  "about": "Hold the ridge cap down on both sides."
+ },
+ {
+  "id": "purlin_front_bottom",
+  "label": "Bottom purlin, front",
+  "group": "Timber",
+  "position": [
+   0.0,
+   3.0218,
+   1.7591
+  ],
+  "labelAt": [
+   0.0,
+   0.05,
+   -0.0
+  ],
+  "centre": [
+   0.0,
+   -0.029,
+   -0.0117
+  ],
+  "size": 5.075,
+  "rotation": [
+   0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   0.375,
+   0.1
+  ],
+  "about": "Runs across the rafters. The sheets are screwed to it."
+ },
+ {
+  "id": "purlin_back_bottom",
+  "label": "Bottom purlin, back",
+  "group": "Timber",
+  "position": [
+   0.0,
+   3.0218,
+   -1.7591
+  ],
+  "labelAt": [
+   0.0,
+   0.05,
+   -0.0
+  ],
+  "centre": [
+   0.0,
+   -0.029,
+   0.0117
+  ],
+  "size": 5.075,
+  "rotation": [
+   -0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   0.375,
+   -0.15
+  ],
+  "about": "Runs across the rafters. The sheets are screwed to it."
+ },
+ {
+  "id": "purlin_front_middle",
+  "label": "Middle purlin, front",
+  "group": "Timber",
+  "position": [
+   0.0,
+   3.3496,
+   0.9478
+  ],
+  "labelAt": [
+   0.0,
+   0.05,
+   -0.0
+  ],
+  "centre": [
+   0.0,
+   -0.029,
+   -0.0117
+  ],
+  "size": 5.075,
+  "rotation": [
+   0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   0.375,
+   0.1
+  ],
+  "about": "Runs across the rafters. The sheets are screwed to it."
+ },
+ {
+  "id": "purlin_back_middle",
+  "label": "Middle purlin, back",
+  "group": "Timber",
+  "position": [
+   0.0,
+   3.3496,
+   -0.9478
+  ],
+  "labelAt": [
+   0.0,
+   0.05,
+   -0.0
+  ],
+  "centre": [
+   0.0,
+   -0.029,
+   0.0117
+  ],
+  "size": 5.075,
+  "rotation": [
+   -0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   0.375,
+   -0.15
+  ],
+  "about": "Runs across the rafters. The sheets are screwed to it."
+ },
+ {
+  "id": "purlin_front_top",
+  "label": "Top purlin, front",
+  "group": "Timber",
+  "position": [
+   0.0,
+   3.6774,
+   0.1365
+  ],
+  "labelAt": [
+   0.0,
+   0.05,
+   -0.0
+  ],
+  "centre": [
+   0.0,
+   -0.029,
+   -0.0117
+  ],
+  "size": 5.075,
+  "rotation": [
+   0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   0.375,
+   0.1
+  ],
+  "about": "Runs across the rafters. The sheets are screwed to it."
+ },
+ {
+  "id": "purlin_back_top",
+  "label": "Top purlin, back",
+  "group": "Timber",
+  "position": [
+   0.0,
+   3.6774,
+   -0.1365
+  ],
+  "labelAt": [
+   0.0,
+   0.05,
+   -0.0
+  ],
+  "centre": [
+   0.0,
+   -0.029,
+   0.0117
+  ],
+  "size": 5.075,
+  "rotation": [
+   -0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   0.375,
+   -0.15
+  ],
+  "about": "Runs across the rafters. The sheets are screwed to it."
+ },
+ {
+  "id": "ridge_board",
+  "label": "Ridge board",
+  "group": "Timber",
+  "position": [
+   0.0,
+   3.6075,
+   -0.0
+  ],
+  "labelAt": [
+   0.0,
+   0.1188,
+   -0.0
+  ],
+  "centre": [
+   0.0,
+   -0.0188,
+   -0.0
+  ],
+  "size": 5.075,
+  "apart": [
+   0.0,
+   0.55,
+   -0.0
+  ],
+  "about": "The rafters meet here at the top of the roof."
+ },
+ {
+  "id": "rafter_front_1",
+  "label": "Rafter, front",
+  "group": "Timber",
+  "position": [
+   -2.0,
+   3.2958,
+   0.9141
+  ],
+  "labelAt": [
+   0.0,
+   0.05,
+   0.0125
+  ],
+  "centre": [
+   0.0,
+   -0.0626,
+   -0.0118
+  ],
+  "size": 1.9973,
+  "rotation": [
+   0.38397,
+   0,
+   0
+  ],
+  "about": "Sloping timber that carries the roof down to the wall."
+ },
+ {
+  "id": "rafter_back_1",
+  "label": "Rafter, back",
+  "group": "Timber",
+  "position": [
+   -2.0,
+   3.2958,
+   -0.9141
+  ],
+  "labelAt": [
+   0.0,
+   0.05,
+   -0.0125
+  ],
+  "centre": [
+   0.0,
+   -0.0626,
+   0.0118
+  ],
+  "size": 1.9973,
+  "rotation": [
+   -0.38397,
+   0,
+   0
+  ],
+  "about": "Sloping timber that carries the roof down to the wall."
+ },
+ {
+  "id": "tie_beam_1",
+  "label": "Tie beam",
+  "group": "Timber",
+  "position": [
+   -2.0,
+   3.0,
+   -0.0
+  ],
+  "labelAt": [
+   0.0625,
+   0.1125,
+   -0.0
+  ],
+  "centre": [
+   0.0625,
+   0.0,
+   -0.0
+  ],
+  "size": 3.05,
+  "about": "Stops the rafters pushing the walls apart."
+ },
+ {
+  "id": "king_post_1",
+  "label": "King post",
+  "group": "Timber",
+  "position": [
+   -2.0,
+   3.2375,
+   -0.0
+  ],
+  "labelAt": [
+   0.0,
+   0.3375,
+   -0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "size": 0.575,
+  "about": "Holds the middle of the truss up."
+ },
+ {
+  "id": "strut_front_1",
+  "label": "Strut, front",
+  "group": "Timber",
+  "position": [
+   -2.0,
+   2.975,
+   0.05
+  ],
+  "labelAt": [
+   0.0,
+   0.4034,
+   0.3625
+  ],
+  "centre": [
+   0.0,
+   0.1563,
+   0.3625
+  ],
+  "size": 0.7598,
+  "about": "Props up the middle of the rafter."
+ },
+ {
+  "id": "nail_plate_front_1",
+  "label": "Nail plate",
+  "group": "Timber",
+  "position": [
+   -2.0,
+   3.0125,
+   1.4
+  ],
+  "labelAt": [
+   -0.0359,
+   0.1125,
+   -0.0
+  ],
+  "centre": [
+   -0.0359,
+   0.0,
+   -0.0
+  ],
+  "size": 0.15,
+  "apart": [
+   -0.1125,
+   0.0,
+   -0.0
+  ],
+  "about": "Steel plate that ties the truss joint together."
+ },
+ {
+  "id": "strut_back_1",
+  "label": "Strut, back",
+  "group": "Timber",
+  "position": [
+   -2.0,
+   2.975,
+   -0.05
+  ],
+  "labelAt": [
+   0.0,
+   0.4034,
+   -0.3625
+  ],
+  "centre": [
+   0.0,
+   0.1562,
+   -0.3625
+  ],
+  "size": 0.7598,
+  "about": "Props up the middle of the rafter."
+ },
+ {
+  "id": "nail_plate_back_1",
+  "label": "Nail plate",
+  "group": "Timber",
+  "position": [
+   -2.0,
+   3.0125,
+   -1.4
+  ],
+  "labelAt": [
+   -0.0359,
+   0.1125,
+   -0.0
+  ],
+  "centre": [
+   -0.0359,
+   0.0,
+   -0.0
+  ],
+  "size": 0.15,
+  "apart": [
+   -0.1125,
+   0.0,
+   -0.0
+  ],
+  "about": "Steel plate that ties the truss joint together."
+ },
+ {
+  "id": "rafter_front_2",
+  "label": "Rafter, front",
+  "group": "Timber",
+  "position": [
+   -1.0,
+   3.2958,
+   0.9141
+  ],
+  "labelAt": [
+   0.0,
+   0.05,
+   0.0125
+  ],
+  "centre": [
+   0.0,
+   -0.0626,
+   -0.0118
+  ],
+  "size": 1.9973,
+  "rotation": [
+   0.38397,
+   0,
+   0
+  ],
+  "about": "Sloping timber that carries the roof down to the wall."
+ },
+ {
+  "id": "rafter_back_2",
+  "label": "Rafter, back",
+  "group": "Timber",
+  "position": [
+   -1.0,
+   3.2958,
+   -0.9141
+  ],
+  "labelAt": [
+   0.0,
+   0.05,
+   -0.0125
+  ],
+  "centre": [
+   0.0,
+   -0.0626,
+   0.0118
+  ],
+  "size": 1.9973,
+  "rotation": [
+   -0.38397,
+   0,
+   0
+  ],
+  "about": "Sloping timber that carries the roof down to the wall."
+ },
+ {
+  "id": "tie_beam_2",
+  "label": "Tie beam",
+  "group": "Timber",
+  "position": [
+   -1.0,
+   3.0,
+   -0.0
+  ],
+  "labelAt": [
+   0.0625,
+   0.1125,
+   -0.0
+  ],
+  "centre": [
+   0.0625,
+   0.0,
+   -0.0
+  ],
+  "size": 3.05,
+  "about": "Stops the rafters pushing the walls apart."
+ },
+ {
+  "id": "king_post_2",
+  "label": "King post",
+  "group": "Timber",
+  "position": [
+   -1.0,
+   3.2375,
+   -0.0
+  ],
+  "labelAt": [
+   0.0,
+   0.3375,
+   -0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "size": 0.575,
+  "about": "Holds the middle of the truss up."
+ },
+ {
+  "id": "strut_front_2",
+  "label": "Strut, front",
+  "group": "Timber",
+  "position": [
+   -1.0,
+   2.975,
+   0.05
+  ],
+  "labelAt": [
+   0.0,
+   0.4034,
+   0.3625
+  ],
+  "centre": [
+   0.0,
+   0.1563,
+   0.3625
+  ],
+  "size": 0.7598,
+  "about": "Props up the middle of the rafter."
+ },
+ {
+  "id": "nail_plate_front_2",
+  "label": "Nail plate",
+  "group": "Timber",
+  "position": [
+   -1.0,
+   3.0125,
+   1.4
+  ],
+  "labelAt": [
+   -0.0359,
+   0.1125,
+   -0.0
+  ],
+  "centre": [
+   -0.0359,
+   0.0,
+   -0.0
+  ],
+  "size": 0.15,
+  "apart": [
+   -0.1125,
+   0.0,
+   -0.0
+  ],
+  "about": "Steel plate that ties the truss joint together."
+ },
+ {
+  "id": "strut_back_2",
+  "label": "Strut, back",
+  "group": "Timber",
+  "position": [
+   -1.0,
+   2.975,
+   -0.05
+  ],
+  "labelAt": [
+   0.0,
+   0.4034,
+   -0.3625
+  ],
+  "centre": [
+   0.0,
+   0.1562,
+   -0.3625
+  ],
+  "size": 0.7598,
+  "about": "Props up the middle of the rafter."
+ },
+ {
+  "id": "nail_plate_back_2",
+  "label": "Nail plate",
+  "group": "Timber",
+  "position": [
+   -1.0,
+   3.0125,
+   -1.4
+  ],
+  "labelAt": [
+   -0.0359,
+   0.1125,
+   -0.0
+  ],
+  "centre": [
+   -0.0359,
+   0.0,
+   -0.0
+  ],
+  "size": 0.15,
+  "apart": [
+   -0.1125,
+   0.0,
+   -0.0
+  ],
+  "about": "Steel plate that ties the truss joint together."
+ },
+ {
+  "id": "rafter_front_3",
+  "label": "Rafter, front",
+  "group": "Timber",
+  "position": [
+   0.0,
+   3.2958,
+   0.9141
+  ],
+  "labelAt": [
+   0.0,
+   0.05,
+   0.0125
+  ],
+  "centre": [
+   0.0,
+   -0.0626,
+   -0.0118
+  ],
+  "size": 1.9973,
+  "rotation": [
+   0.38397,
+   0,
+   0
+  ],
+  "about": "Sloping timber that carries the roof down to the wall."
+ },
+ {
+  "id": "rafter_back_3",
+  "label": "Rafter, back",
+  "group": "Timber",
+  "position": [
+   0.0,
+   3.2958,
+   -0.9141
+  ],
+  "labelAt": [
+   0.0,
+   0.05,
+   -0.0125
+  ],
+  "centre": [
+   0.0,
+   -0.0626,
+   0.0118
+  ],
+  "size": 1.9973,
+  "rotation": [
+   -0.38397,
+   0,
+   0
+  ],
+  "about": "Sloping timber that carries the roof down to the wall."
+ },
+ {
+  "id": "tie_beam_3",
+  "label": "Tie beam",
+  "group": "Timber",
+  "position": [
+   0.0,
+   3.0,
+   -0.0
+  ],
+  "labelAt": [
+   0.0625,
+   0.1125,
+   -0.0
+  ],
+  "centre": [
+   0.0625,
+   0.0,
+   -0.0
+  ],
+  "size": 3.05,
+  "about": "Stops the rafters pushing the walls apart."
+ },
+ {
+  "id": "king_post_3",
+  "label": "King post",
+  "group": "Timber",
+  "position": [
+   0.0,
+   3.2375,
+   -0.0
+  ],
+  "labelAt": [
+   0.0,
+   0.3375,
+   -0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "size": 0.575,
+  "about": "Holds the middle of the truss up."
+ },
+ {
+  "id": "strut_front_3",
+  "label": "Strut, front",
+  "group": "Timber",
+  "position": [
+   0.0,
+   2.975,
+   0.05
+  ],
+  "labelAt": [
+   0.0,
+   0.4034,
+   0.3625
+  ],
+  "centre": [
+   0.0,
+   0.1563,
+   0.3625
+  ],
+  "size": 0.7598,
+  "about": "Props up the middle of the rafter."
+ },
+ {
+  "id": "nail_plate_front_3",
+  "label": "Nail plate",
+  "group": "Timber",
+  "position": [
+   0.0,
+   3.0125,
+   1.4
+  ],
+  "labelAt": [
+   -0.0359,
+   0.1125,
+   -0.0
+  ],
+  "centre": [
+   -0.0359,
+   0.0,
+   -0.0
+  ],
+  "size": 0.15,
+  "apart": [
+   -0.1125,
+   0.0,
+   -0.0
+  ],
+  "about": "Steel plate that ties the truss joint together."
+ },
+ {
+  "id": "strut_back_3",
+  "label": "Strut, back",
+  "group": "Timber",
+  "position": [
+   0.0,
+   2.975,
+   -0.05
+  ],
+  "labelAt": [
+   0.0,
+   0.4034,
+   -0.3625
+  ],
+  "centre": [
+   0.0,
+   0.1562,
+   -0.3625
+  ],
+  "size": 0.7598,
+  "about": "Props up the middle of the rafter."
+ },
+ {
+  "id": "nail_plate_back_3",
+  "label": "Nail plate",
+  "group": "Timber",
+  "position": [
+   0.0,
+   3.0125,
+   -1.4
+  ],
+  "labelAt": [
+   -0.0359,
+   0.1125,
+   -0.0
+  ],
+  "centre": [
+   -0.0359,
+   0.0,
+   -0.0
+  ],
+  "size": 0.15,
+  "apart": [
+   -0.1125,
+   0.0,
+   -0.0
+  ],
+  "about": "Steel plate that ties the truss joint together."
+ },
+ {
+  "id": "rafter_front_4",
+  "label": "Rafter, front",
+  "group": "Timber",
+  "position": [
+   1.0,
+   3.2958,
+   0.9141
+  ],
+  "labelAt": [
+   0.0,
+   0.05,
+   0.0125
+  ],
+  "centre": [
+   0.0,
+   -0.0626,
+   -0.0118
+  ],
+  "size": 1.9973,
+  "rotation": [
+   0.38397,
+   0,
+   0
+  ],
+  "about": "Sloping timber that carries the roof down to the wall."
+ },
+ {
+  "id": "rafter_back_4",
+  "label": "Rafter, back",
+  "group": "Timber",
+  "position": [
+   1.0,
+   3.2958,
+   -0.9141
+  ],
+  "labelAt": [
+   0.0,
+   0.05,
+   -0.0125
+  ],
+  "centre": [
+   0.0,
+   -0.0626,
+   0.0118
+  ],
+  "size": 1.9973,
+  "rotation": [
+   -0.38397,
+   0,
+   0
+  ],
+  "about": "Sloping timber that carries the roof down to the wall."
+ },
+ {
+  "id": "tie_beam_4",
+  "label": "Tie beam",
+  "group": "Timber",
+  "position": [
+   1.0,
+   3.0,
+   -0.0
+  ],
+  "labelAt": [
+   0.0625,
+   0.1125,
+   -0.0
+  ],
+  "centre": [
+   0.0625,
+   0.0,
+   -0.0
+  ],
+  "size": 3.05,
+  "about": "Stops the rafters pushing the walls apart."
+ },
+ {
+  "id": "king_post_4",
+  "label": "King post",
+  "group": "Timber",
+  "position": [
+   1.0,
+   3.2375,
+   -0.0
+  ],
+  "labelAt": [
+   0.0,
+   0.3375,
+   -0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "size": 0.575,
+  "about": "Holds the middle of the truss up."
+ },
+ {
+  "id": "strut_front_4",
+  "label": "Strut, front",
+  "group": "Timber",
+  "position": [
+   1.0,
+   2.975,
+   0.05
+  ],
+  "labelAt": [
+   0.0,
+   0.4034,
+   0.3625
+  ],
+  "centre": [
+   0.0,
+   0.1563,
+   0.3625
+  ],
+  "size": 0.7598,
+  "about": "Props up the middle of the rafter."
+ },
+ {
+  "id": "nail_plate_front_4",
+  "label": "Nail plate",
+  "group": "Timber",
+  "position": [
+   1.0,
+   3.0125,
+   1.4
+  ],
+  "labelAt": [
+   -0.0359,
+   0.1125,
+   -0.0
+  ],
+  "centre": [
+   -0.0359,
+   0.0,
+   -0.0
+  ],
+  "size": 0.15,
+  "apart": [
+   -0.1125,
+   0.0,
+   -0.0
+  ],
+  "about": "Steel plate that ties the truss joint together."
+ },
+ {
+  "id": "strut_back_4",
+  "label": "Strut, back",
+  "group": "Timber",
+  "position": [
+   1.0,
+   2.975,
+   -0.05
+  ],
+  "labelAt": [
+   0.0,
+   0.4034,
+   -0.3625
+  ],
+  "centre": [
+   0.0,
+   0.1562,
+   -0.3625
+  ],
+  "size": 0.7598,
+  "about": "Props up the middle of the rafter."
+ },
+ {
+  "id": "nail_plate_back_4",
+  "label": "Nail plate",
+  "group": "Timber",
+  "position": [
+   1.0,
+   3.0125,
+   -1.4
+  ],
+  "labelAt": [
+   -0.0359,
+   0.1125,
+   -0.0
+  ],
+  "centre": [
+   -0.0359,
+   0.0,
+   -0.0
+  ],
+  "size": 0.15,
+  "apart": [
+   -0.1125,
+   0.0,
+   -0.0
+  ],
+  "about": "Steel plate that ties the truss joint together."
+ },
+ {
+  "id": "rafter_front_5",
+  "label": "Rafter, front",
+  "group": "Timber",
+  "position": [
+   2.0,
+   3.2958,
+   0.9141
+  ],
+  "labelAt": [
+   0.0,
+   0.05,
+   0.0125
+  ],
+  "centre": [
+   0.0,
+   -0.0626,
+   -0.0118
+  ],
+  "size": 1.9973,
+  "rotation": [
+   0.38397,
+   0,
+   0
+  ],
+  "about": "Sloping timber that carries the roof down to the wall."
+ },
+ {
+  "id": "rafter_back_5",
+  "label": "Rafter, back",
+  "group": "Timber",
+  "position": [
+   2.0,
+   3.2958,
+   -0.9141
+  ],
+  "labelAt": [
+   0.0,
+   0.05,
+   -0.0125
+  ],
+  "centre": [
+   0.0,
+   -0.0626,
+   0.0118
+  ],
+  "size": 1.9973,
+  "rotation": [
+   -0.38397,
+   0,
+   0
+  ],
+  "about": "Sloping timber that carries the roof down to the wall."
+ },
+ {
+  "id": "tie_beam_5",
+  "label": "Tie beam",
+  "group": "Timber",
+  "position": [
+   2.0,
+   3.0,
+   -0.0
+  ],
+  "labelAt": [
+   0.0625,
+   0.1125,
+   -0.0
+  ],
+  "centre": [
+   0.0625,
+   0.0,
+   -0.0
+  ],
+  "size": 3.05,
+  "about": "Stops the rafters pushing the walls apart."
+ },
+ {
+  "id": "king_post_5",
+  "label": "King post",
+  "group": "Timber",
+  "position": [
+   2.0,
+   3.2375,
+   -0.0
+  ],
+  "labelAt": [
+   0.0,
+   0.3375,
+   -0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "size": 0.575,
+  "about": "Holds the middle of the truss up."
+ },
+ {
+  "id": "strut_front_5",
+  "label": "Strut, front",
+  "group": "Timber",
+  "position": [
+   2.0,
+   2.975,
+   0.05
+  ],
+  "labelAt": [
+   0.0,
+   0.4034,
+   0.3625
+  ],
+  "centre": [
+   0.0,
+   0.1563,
+   0.3625
+  ],
+  "size": 0.7598,
+  "about": "Props up the middle of the rafter."
+ },
+ {
+  "id": "nail_plate_front_5",
+  "label": "Nail plate",
+  "group": "Timber",
+  "position": [
+   2.0,
+   3.0125,
+   1.4
+  ],
+  "labelAt": [
+   -0.0359,
+   0.1125,
+   -0.0
+  ],
+  "centre": [
+   -0.0359,
+   0.0,
+   -0.0
+  ],
+  "size": 0.15,
+  "apart": [
+   -0.1125,
+   0.0,
+   -0.0
+  ],
+  "about": "Steel plate that ties the truss joint together."
+ },
+ {
+  "id": "strut_back_5",
+  "label": "Strut, back",
+  "group": "Timber",
+  "position": [
+   2.0,
+   2.975,
+   -0.05
+  ],
+  "labelAt": [
+   0.0,
+   0.4034,
+   -0.3625
+  ],
+  "centre": [
+   0.0,
+   0.1562,
+   -0.3625
+  ],
+  "size": 0.7598,
+  "about": "Props up the middle of the rafter."
+ },
+ {
+  "id": "nail_plate_back_5",
+  "label": "Nail plate",
+  "group": "Timber",
+  "position": [
+   2.0,
+   3.0125,
+   -1.4
+  ],
+  "labelAt": [
+   -0.0359,
+   0.1125,
+   -0.0
+  ],
+  "centre": [
+   -0.0359,
+   0.0,
+   -0.0
+  ],
+  "size": 0.15,
+  "apart": [
+   -0.1125,
+   0.0,
+   -0.0
+  ],
+  "about": "Steel plate that ties the truss joint together."
+ },
+ {
+  "id": "wall_plate_front",
+  "label": "Wall plate, front",
+  "group": "Timber",
+  "position": [
+   0.0,
+   2.875,
+   1.5
+  ],
+  "labelAt": [
+   0.0,
+   0.0962,
+   -0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "size": 4.75,
+  "apart": [
+   0.0,
+   -0.075,
+   -0.0
+  ],
+  "about": "Timber on top of the wall. The trusses sit on it."
+ },
+ {
+  "id": "fascia_front",
+  "label": "Fascia board, front",
+  "group": "Timber",
+  "position": [
+   0.0,
+   2.8375,
+   1.8813
+  ],
+  "labelAt": [
+   0.0,
+   0.1625,
+   -0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "size": 5.075,
+  "apart": [
+   0.0,
+   0.0,
+   0.25
+  ],
+  "about": "Covers the rafter ends and carries the gutter."
+ },
+ {
+  "id": "wall_plate_back",
+  "label": "Wall plate, back",
+  "group": "Timber",
+  "position": [
+   0.0,
+   2.875,
+   -1.5
+  ],
+  "labelAt": [
+   0.0,
+   0.0962,
+   -0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "size": 4.75,
+  "apart": [
+   0.0,
+   -0.075,
+   -0.0
+  ],
+  "about": "Timber on top of the wall. The trusses sit on it."
+ },
+ {
+  "id": "fascia_back",
+  "label": "Fascia board, back",
+  "group": "Timber",
+  "position": [
+   0.0,
+   2.8375,
+   -1.8813
+  ],
+  "labelAt": [
+   0.0,
+   0.1625,
+   -0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "size": 5.075,
+  "apart": [
+   0.0,
+   0.0,
+   -0.25
+  ],
+  "about": "Covers the rafter ends and carries the gutter."
+ },
+ {
+  "id": "gutter",
+  "label": "Gutter",
+  "group": "Gutter",
+  "position": [
+   0.0,
+   2.9,
+   1.9925
+  ],
+  "labelAt": [
+   -0.0,
+   0.0612,
+   0.0033
+  ],
+  "centre": [
+   -0.0,
+   -0.0397,
+   0.0033
+  ],
+  "size": 5.15,
+  "apart": [
+   0.0,
+   0.0,
+   0.475
+  ],
+  "about": "Catches the rain from the roof."
+ },
+ {
+  "id": "gutter_bracket_1",
+  "label": "Gutter bracket",
+  "group": "Gutter",
+  "position": [
+   -2.0,
+   2.9,
+   1.9925
+  ],
+  "labelAt": [
+   0.0,
+   0.0875,
+   -0.0094
+  ],
+  "centre": [
+   0.0,
+   -0.03,
+   -0.0094
+  ],
+  "size": 0.2137,
+  "apart": [
+   0.0,
+   0.0,
+   0.25
+  ],
+  "about": "Holds the gutter to the fascia board."
+ },
+ {
+  "id": "gutter_bracket_2",
+  "label": "Gutter bracket",
+  "group": "Gutter",
+  "position": [
+   -1.0,
+   2.9,
+   1.9925
+  ],
+  "labelAt": [
+   0.0,
+   0.0875,
+   -0.0094
+  ],
+  "centre": [
+   0.0,
+   -0.03,
+   -0.0094
+  ],
+  "size": 0.2137,
+  "apart": [
+   0.0,
+   0.0,
+   0.25
+  ],
+  "about": "Holds the gutter to the fascia board."
+ },
+ {
+  "id": "gutter_bracket_3",
+  "label": "Gutter bracket",
+  "group": "Gutter",
+  "position": [
+   0.0,
+   2.9,
+   1.9925
+  ],
+  "labelAt": [
+   0.0,
+   0.0875,
+   -0.0094
+  ],
+  "centre": [
+   0.0,
+   -0.03,
+   -0.0094
+  ],
+  "size": 0.2137,
+  "apart": [
+   0.0,
+   0.0,
+   0.25
+  ],
+  "about": "Holds the gutter to the fascia board."
+ },
+ {
+  "id": "gutter_bracket_4",
+  "label": "Gutter bracket",
+  "group": "Gutter",
+  "position": [
+   1.0,
+   2.9,
+   1.9925
+  ],
+  "labelAt": [
+   0.0,
+   0.0875,
+   -0.0094
+  ],
+  "centre": [
+   0.0,
+   -0.03,
+   -0.0094
+  ],
+  "size": 0.2137,
+  "apart": [
+   0.0,
+   0.0,
+   0.25
+  ],
+  "about": "Holds the gutter to the fascia board."
+ },
+ {
+  "id": "gutter_bracket_5",
+  "label": "Gutter bracket",
+  "group": "Gutter",
+  "position": [
+   2.0,
+   2.9,
+   1.9925
+  ],
+  "labelAt": [
+   0.0,
+   0.0875,
+   -0.0094
+  ],
+  "centre": [
+   0.0,
+   -0.03,
+   -0.0094
+  ],
+  "size": 0.2137,
+  "apart": [
+   0.0,
+   0.0,
+   0.25
+  ],
+  "about": "Holds the gutter to the fascia board."
+ },
+ {
+  "id": "gutter_end_left",
+  "label": "Gutter end cap",
+  "group": "Gutter",
+  "position": [
+   -2.575,
+   2.9,
+   1.9925
+  ],
+  "labelAt": [
+   0.0,
+   0.05,
+   -0.0
+  ],
+  "centre": [
+   0.0,
+   -0.0456,
+   -0.0
+  ],
+  "size": 0.1825,
+  "apart": [
+   -0.3,
+   0.0,
+   0.475
+  ],
+  "about": "Stops water running out of the end."
+ },
+ {
+  "id": "gutter_end_right",
+  "label": "Gutter end cap",
+  "group": "Gutter",
+  "position": [
+   2.575,
+   2.9,
+   1.9925
+  ],
+  "labelAt": [
+   0.0,
+   0.05,
+   -0.0
+  ],
+  "centre": [
+   0.0,
+   -0.0456,
+   -0.0
+  ],
+  "size": 0.1825,
+  "apart": [
+   0.3,
+   0.0,
+   0.475
+  ],
+  "about": "Stops water running out of the end."
+ },
+ {
+  "id": "downpipe",
+  "label": "Downpipe",
+  "group": "Gutter",
+  "position": [
+   2.4,
+   1.5,
+   1.6625
+  ],
+  "labelAt": [
+   -0.0,
+   1.375,
+   0.1649
+  ],
+  "centre": [
+   -0.0,
+   -0.0635,
+   0.1649
+  ],
+  "size": 2.777,
+  "apart": [
+   0.375,
+   -0.15,
+   0.475
+  ],
+  "about": "Takes the water down to the ground."
+ },
+ {
+  "id": "pipe_clip_1",
+  "label": "Pipe clip",
+  "group": "Gutter",
+  "position": [
+   2.4,
+   0.75,
+   1.6625
+  ],
+  "labelAt": [
+   0.0,
+   0.065,
+   -0.015
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   -0.015
+  ],
+  "size": 0.16,
+  "apart": [
+   0.375,
+   -0.15,
+   0.2
+  ],
+  "about": "Holds the downpipe to the wall."
+ },
+ {
+  "id": "pipe_clip_2",
+  "label": "Pipe clip",
+  "group": "Gutter",
+  "position": [
+   2.4,
+   2.0,
+   1.6625
+  ],
+  "labelAt": [
+   0.0,
+   0.065,
+   -0.015
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   -0.015
+  ],
+  "size": 0.16,
+  "apart": [
+   0.375,
+   -0.15,
+   0.2
+  ],
+  "about": "Holds the downpipe to the wall."
+ },
+ {
+  "id": "dish",
+  "label": "Magnetic dish",
+  "group": "Tools",
+  "position": [
+   -0.9,
+   3.3022,
+   1.2253
+  ],
+  "labelAt": [
+   0.0,
+   0.0875,
+   -0.0
+  ],
+  "centre": [
+   0.0,
+   0.0104,
+   0.0042
+  ],
+  "size": 0.3675,
+  "rotation": [
+   0.38397,
+   0,
+   0
+  ],
+  "apart": [
+   0.0,
+   1.15,
+   0.625
+  ],
+  "about": "Sticks to the roof and holds the loose screws."
+ },
+ {
+  "id": "ladder",
+  "label": "Ladder",
+  "group": "Tools",
+  "position": [
+   -1.875,
+   0.0375,
+   2.8925
+  ],
+  "labelAt": [
+   -0.0,
+   3.5689,
+   -0.4474
+  ],
+  "centre": [
+   -0.0,
+   1.7449,
+   -0.4474
+  ],
+  "size": 3.548,
+  "apart": [
+   0.0,
+   0.0,
+   0.5
+  ],
+  "about": "Leans on the gutter line. Stand it on something flat."
+ },
+ {
+  "id": "foot_board",
+  "label": "Foot board",
+  "group": "Tools",
+  "position": [
+   1.05,
+   0.0038,
+   2.8925
+  ],
+  "labelAt": [
+   0.0,
+   0.0825,
+   -0.0125
+  ],
+  "centre": [
+   0.0,
+   0.0162,
+   -0.0125
+  ],
+  "size": 0.75,
+  "about": "Keeps the ladder from sinking into the ground."
+ },
+ {
+  "id": "house_floor",
+  "label": "Floor",
+  "group": "House",
+  "position": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "labelAt": [
+   0.0,
+   0.1,
+   -0.0
+  ],
+  "centre": [
+   0.0,
+   -0.025,
+   -0.0
+  ],
+  "size": 4.75,
+  "about": "The room under the leak."
+ },
+ {
+  "id": "walls",
+  "label": "Walls",
+  "group": "House",
+  "position": [
+   0.0,
+   1.4375,
+   -0.0
+  ],
+  "labelAt": [
+   0.0,
+   1.4375,
+   -0.0
+  ],
+  "centre": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "size": 4.75,
+  "about": "The front is left open so you can see the leak."
+ },
+ {
+  "id": "window",
+  "label": "Window",
+  "group": "House",
+  "position": [
+   -0.0625,
+   1.8375,
+   -1.4375
+  ],
+  "labelAt": [
+   -0.0,
+   0.6625,
+   0.0283
+  ],
+  "centre": [
+   -0.0,
+   -0.0188,
+   0.0283
+  ],
+  "size": 1.475
+ },
+ {
+  "id": "bed",
+  "label": "Bed",
+  "group": "House",
+  "position": [
+   -1.5875,
+   0.375,
+   -0.25
+  ],
+  "labelAt": [
+   0.0,
+   0.725,
+   0.0062
+  ],
+  "centre": [
+   0.0,
+   0.175,
+   0.0062
+  ],
+  "size": 2.2375
+ },
+ {
+  "id": "table",
+  "label": "Table",
+  "group": "House",
+  "position": [
+   1.4875,
+   0.5,
+   -1.05
+  ],
+  "labelAt": [
+   0.0,
+   0.475,
+   -0.0
+  ],
+  "centre": [
+   0.0,
+   -0.0125,
+   -0.0
+  ],
+  "size": 1.025
+ },
+ {
+  "id": "ground",
+  "label": "Ground",
+  "group": "Ground",
+  "position": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "labelAt": [
+   0.5781,
+   0.2375,
+   0.738
+  ],
+  "centre": [
+   0.5781,
+   -0.1563,
+   0.738
+  ],
+  "size": 50.6663
+ },
+ {
+  "id": "drip_1",
+  "label": "Drip",
+  "group": "Water",
+  "position": [
+   0.1163,
+   3.3583,
+   0.7693
+  ],
+  "labelAt": [
+   0.0,
+   0.1375,
+   -0.0
+  ],
+  "centre": [
+   0.0,
+   0.0337,
+   -0.0
+  ],
+  "size": 0.1075
+ },
+ {
+  "id": "drip_2",
+  "label": "Drip",
+  "group": "Water",
+  "position": [
+   0.1325,
+   3.3583,
+   0.7693
+  ],
+  "labelAt": [
+   0.0,
+   0.1375,
+   -0.0
+  ],
+  "centre": [
+   0.0,
+   0.0337,
+   -0.0
+  ],
+  "size": 0.1075
+ },
+ {
+  "id": "drip_3",
+  "label": "Drip",
+  "group": "Water",
+  "position": [
+   0.1487,
+   3.3583,
+   0.7693
+  ],
+  "labelAt": [
+   0.0,
+   0.1375,
+   -0.0
+  ],
+  "centre": [
+   0.0,
+   0.0337,
+   -0.0
+  ],
+  "size": 0.1075
+ },
+ {
+  "id": "drip_4",
+  "label": "Drip",
+  "group": "Water",
+  "position": [
+   0.165,
+   3.3583,
+   0.7693
+  ],
+  "labelAt": [
+   0.0,
+   0.1375,
+   -0.0
+  ],
+  "centre": [
+   0.0,
+   0.0337,
+   -0.0
+  ],
+  "size": 0.1075
+ },
+ {
+  "id": "puddle",
+  "label": "Puddle",
+  "group": "Water",
+  "position": [
+   0.1125,
+   0.0506,
+   0.7693
+  ],
+  "labelAt": [
+   0.0351,
+   0.0538,
+   -0.0101
+  ],
+  "centre": [
+   0.0351,
+   0.0019,
+   -0.0101
+  ],
+  "size": 0.8133
+ },
+ {
+  "id": "rain",
+  "label": "Rain",
+  "group": "Water",
+  "position": [
+   0.0,
+   3.75,
+   -0.0
+  ],
+  "labelAt": [
+   -0.0223,
+   2.6718,
+   0.9367
+  ],
+  "centre": [
+   -0.0223,
+   1.2239,
+   0.9367
+  ],
+  "size": 4.962
+ },
+ {
+  "id": "spill",
+  "label": "Water",
+  "group": "Water",
+  "position": [
+   2.4,
+   0.0875,
+   1.8375
+  ],
+  "labelAt": [
+   0.0,
+   0.05,
+   -0.0
+  ],
+  "centre": [
+   0.0,
+   -0.0437,
+   -0.0
+  ],
+  "size": 0.0875
+ }
+]

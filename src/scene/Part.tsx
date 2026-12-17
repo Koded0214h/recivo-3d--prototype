@@ -52,6 +52,7 @@ export function Part({
   // Only places the part on mount; useFrame moves it from there.
   /** Seconds since the part appeared. */
   const age = useRef(0);
+  // Only places the part on mount; useFrame moves it from there.
   const [start] = useState(position);
 
   const camera = useThree((s) => s.camera);
@@ -69,23 +70,35 @@ export function Part({
     [canvas],
   );
 
-  useFrame((_, dt) => {
+  useFrame(({ gl }, dt) => {
+    let moving = dragTo.current !== null || age.current === 0;
+    age.current += dt;
     const speed = dragTo.current ? 30 : 8;
     const amount = reducedMotion ? 1 : 1 - Math.exp(-speed * dt);
-    group.current?.position.lerp(dragTo.current ?? rest, amount);
+    const at = group.current?.position;
+    if (at && !at.equals(rest)) {
+      moving = true;
+      at.lerp(dragTo.current ?? rest, amount);
+      // Close enough: stop there, so a still scene is really still.
+      if (!dragTo.current && at.distanceToSquared(rest) < 1e-8) at.copy(rest);
+    } else if (dragTo.current) at?.lerp(dragTo.current, amount);
 
     const rotation = spin.current?.rotation;
     if (rotation) {
       // Slower than moving, so you can see a nut or a handle going round.
       const step = reducedMotion ? 1 : 1 - Math.exp(-3.5 * dt);
-      rotation.x += (turns[0] * Math.PI * 2 - rotation.x) * step;
-      rotation.y += (turns[1] * Math.PI * 2 - rotation.y) * step;
-      rotation.z += (turns[2] * Math.PI * 2 - rotation.z) * step;
+      const left = [rotation.x, rotation.y, rotation.z].map((angle, i) => turns[i] * Math.PI * 2 - angle);
+      if (part.water === undefined && left.some((angle) => Math.abs(angle) > 1e-4)) {
+        moving = true;
+        rotation.x += left[0] * step;
+        rotation.y += left[1] * step;
+        rotation.z += left[2] * step;
+      }
     }
     if (part.water && spin.current) {
-      age.current += dt;
       moveWater(spin.current, part, reducedMotion ? Infinity : age.current);
     }
+    if (moving && !part.passive) gl.shadowMap.needsUpdate = true;
   });
 
   /** Follows the pointer on a plane that faces the camera and runs through the slot. */

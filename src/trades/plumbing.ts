@@ -47,7 +47,7 @@ export const plumbing: Trade = {
   complaint: "Water keeps dripping under my kitchen sink.",
   fixed: "Sink fixed. No more leak.",
   model: "/models/sink.glb",
-  room: "kitchen",
+  place: "kitchen",
   view: look([30, -185, 104], [3, 0, 62]),
   apartView: look([52, -262, 104], [7, -22, 64]),
   parts,

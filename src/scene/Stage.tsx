@@ -30,11 +30,13 @@ type Props = {
 
 const add = (a: Vec3, b: Vec3): Vec3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 
-/** Close-up of one piece, from the front. */
+/** Close-up of one piece, from the side it moved out to. Tilted pieces are seen from higher up. */
 function closeUp(part: PartData): View {
   const at = add(add(part.position, part.apart ?? NONE), part.centre ?? NONE);
   const distance = 0.5 + (part.size ?? 1) * 1.9;
-  return { from: add(at, [distance * 0.3, distance * 0.22, distance * 0.93]), at };
+  const tilt = part.rotation?.[0] ?? 0;
+  const side = (part.apart?.[0] ?? 0) < 0 ? -0.3 : 0.3;
+  return { from: add(at, [distance * side, distance * (tilt ? 0.5 : 0.22), distance * (tilt < 0 ? -0.93 : 0.93)]), at };
 }
 
 export function Stage({ trade, done, dispatch, apart, picked, onPick, onReady }: Props) {
@@ -103,9 +105,9 @@ export function Stage({ trade, done, dispatch, apart, picked, onPick, onReady }:
         <CameraRig view={view} animate={!reducedMotion} />
         {trade.model ? (
           <Suspense>
-            <RealLights />
+            <RealLights place={trade.place ?? "kitchen"} />
             <ModelProvider url={trade.model} onReady={onReady}>
-              {trade.room === "kitchen" && <Kitchen model={trade.model} />}
+              {trade.place === "kitchen" && <Kitchen model={trade.model} />}
               {parts}
             </ModelProvider>
           </Suspense>
@@ -121,22 +123,39 @@ export function Stage({ trade, done, dispatch, apart, picked, onPick, onReady }:
   );
 }
 
-/** A real room, photographed in HDR, lights the model and shows up in the metal. */
-function RealLights() {
+const LIGHT = {
+  kitchen: { hdr: "/hdr/interior.exr", sky: 0.75, sun: [2.4, 5, 5] as Vec3, strength: 2.2, reach: 2.8 },
+  yard: { hdr: "/hdr/forest.exr", sky: 1.1, sun: [3.2, 7.5, 5] as Vec3, strength: 3, reach: 5 },
+};
+
+/** A real place, photographed in HDR, lights the model and shows up in the metal. */
+function RealLights({ place }: { place: keyof typeof LIGHT }) {
+  const { hdr, sky, sun, strength, reach } = LIGHT[place];
+  const gl = useThree((s) => s.gl);
+
+  // Shadows are only redrawn when a part moves. Part asks for that.
+  useEffect(() => {
+    gl.shadowMap.autoUpdate = false;
+    gl.shadowMap.needsUpdate = true;
+    return () => {
+      gl.shadowMap.autoUpdate = true;
+    };
+  }, [gl]);
+
   return (
     <>
-      <Environment files="/hdr/interior.exr" environmentIntensity={0.75} />
+      <Environment files={hdr} environmentIntensity={sky} background={place === "yard"} backgroundBlurriness={0.06} />
       <directionalLight
         color="#fff1df"
-        position={[2.4, 5, 5]}
-        intensity={2.2}
+        position={sun}
+        intensity={strength}
         castShadow
         shadow-mapSize={[2048, 2048]}
         shadow-radius={5}
         shadow-bias={-0.0004}
         shadow-normalBias={0.01}
       >
-        <orthographicCamera attach="shadow-camera" args={[-2.8, 2.8, 2.8, -2.8, 0.5, 14]} />
+        <orthographicCamera attach="shadow-camera" args={[-reach, reach, reach, -reach, 0.5, 18]} />
       </directionalLight>
     </>
   );

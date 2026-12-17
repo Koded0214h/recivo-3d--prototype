@@ -1,154 +1,149 @@
-import type { Shape, Trade, Vec3 } from "./types";
+import pieces from "./roofing.pieces.json";
+import type { Interaction, Part, Trade, Vec3, View } from "./types";
 
-const PITCH = 0.42;
+// Pieces, their names and where they sit all come from blender/roofing.py (npm run models).
+// Distances below are in centimetres, like the Blender script: x right, y towards the back, z up.
+const cm = (x: number, y: number, z: number): Vec3 => [x * 0.0125, z * 0.0125, -y * 0.0125];
+const look = (from: Vec3, at: Vec3): View => ({ from: cm(...from), at: cm(...at) });
 
-/** Turns a spot on the roof into a 3D position: x across, z down the slope, lift above it. */
-const onRoof = (x: number, z: number, lift: number): Vec3 => [
-  x,
-  1.5 + lift * Math.cos(PITCH) - z * Math.sin(PITCH),
-  lift * Math.sin(PITCH) + z * Math.cos(PITCH),
-];
-const tilt: Vec3 = [PITCH, 0, 0];
+const PITCH = (22 * Math.PI) / 180;
+/** Point on the front slope: `up` from the bottom edge, `lift` off the underside of the sheets. */
+const onRoof = (x: number, up: number, lift: number) =>
+  cm(x, -150 + up * Math.cos(PITCH) - lift * Math.sin(PITCH), 238 + up * Math.sin(PITCH) + lift * Math.cos(PITCH));
 
-const sheet: Shape = { kind: "box", size: [0.9, 0.04, 2.1] };
-const SHEET = "#7f93ab";
-const WOOD = "#c9a67c";
+const DRIPS = ["drip_1", "drip_2", "drip_3", "drip_4"];
+/** Hole to floor. */
+const DROP = 3.38;
+
+const extra: Record<string, Partial<Part>> = {
+  puddle: { passive: true },
+  rain: { passive: true, hidden: true, water: { kind: "rain", loop: 0.5 } },
+  spill: { passive: true, hidden: true, water: { kind: "stream" } },
+};
+for (const id of DRIPS) extra[id] = { passive: true, water: { kind: "drip", distance: DROP } };
+
+const ROWS = ["top", "middle", "bottom"] as const;
+const CAP_SCREWS = [1, 2, 3, 4, 5, 6].map((n) => `cap_screw_${n}`);
+const rowScrews = (row: string) => [1, 2, 3].map((n) => `screw_${row}_${n}`);
+const rowWashers = (row: string) => [1, 2, 3].map((n) => `washer_${row}_${n}`);
+
+// The middle of each row is the one you hold, so give it a bigger click area.
+for (const id of [...ROWS.map((row) => `screw_${row}_2`), "cap_screw_2"]) {
+  extra[id] = { hitSize: [0.16, 0.12, 0.16], labelAt: [0, 0.26, -0.12] };
+}
+extra.damaged_sheet = { labelAt: [0.1, 0.15, 0.45] };
+
+const parts = pieces.map((p) => ({ ...p, color: "", shape: { kind: "model" }, ...extra[p.id] }) as Part);
+
+// Screws lie down in the magnetic dish, side by side. Washers are stacked next to them.
+const DISH = { x: -72, up: 58, lift: 4.8 };
+const inDish = new Map<string, Vec3>();
+[...CAP_SCREWS, ...ROWS.flatMap(rowScrews)].forEach((id, i) => {
+  inDish.set(id, onRoof(DISH.x - 9 + (i % 8) * 2.2, DISH.up - 8 + Math.floor(i / 8) * 8.5, DISH.lift + 1.1));
+});
+ROWS.flatMap(rowWashers).forEach((id, i) => {
+  inDish.set(id, onRoof(DISH.x + 9.6, DISH.up - 3 + Math.floor(i / 3) * 3, DISH.lift + 0.3 + (i % 3) * 0.4));
+});
+
+type Moves = Pick<Interaction, "moves" | "turns">;
+/** Unscrew: each one spins, then ends up on its side in the dish. */
+const undo = (screws: string[], washers: string[] = []): Moves => ({
+  moves: Object.fromEntries([...screws, ...washers].map((id) => [id, inDish.get(id)!])),
+  turns: Object.fromEntries(screws.map((id) => [id, [0.25, 3, 0]])),
+});
+const redo = (screws: string[], washers: string[] = []): Moves => ({
+  moves: Object.fromEntries([...screws, ...washers].map((id) => [id, "home"])),
+  turns: Object.fromEntries(screws.map((id) => [id, [-0.25, -3, 0]])),
+});
+
+const CAP = look([-40, -270, 440], [-32, -58, 278]);
+const TOP = look([-28, -265, 405], [-26, -62, 274]);
+const MIDDLE = look([-28, -270, 375], [-18, -80, 268]);
+const BOTTOM = look([-28, -310, 345], [-18, -112, 250]);
+const SWAP = look([60, -800, 520], [20, -165, 130]);
 
 export const roofing: Trade = {
   id: "roofing_repair",
   slug: "roofing",
   name: "Roofing",
-  job: "Damaged roof sheet",
+  job: "Leaking roof",
   complaint: "Rain comes into the room through the roof.",
   fixed: "Roof fixed. The room stays dry.",
-  view: { from: [2.2, 3.9, 6.2], at: [0.1, 0.95, 0.5] },
-  parts: [
-    {
-      id: "house",
-      label: "House wall",
-      color: "#e3e8ee",
-      position: [0, 0.45, -0.1],
-      shape: { kind: "box", size: [2.5, 0.9, 1.4] },
-    },
-    ...[-1.3, -0.45, 0.45, 1.3].map((x, i) => ({
-      id: `rafter_${i + 1}`,
-      label: "Rafter",
-      color: WOOD,
-      position: onRoof(x, 0, -0.14),
-      rotation: tilt,
-      shape: { kind: "box", size: [0.09, 0.14, 2.1] } as Shape,
-    })),
-    ...[-0.8, 0, 0.8].map((z, i) => ({
-      id: `batten_${i + 1}`,
-      label: "Batten",
-      color: WOOD,
-      position: onRoof(0, z, -0.045),
-      rotation: tilt,
-      shape: { kind: "box", size: [2.75, 0.05, 0.09] } as Shape,
-    })),
-    {
-      id: "sheet_left",
-      label: "Good sheet",
-      color: SHEET,
-      position: onRoof(-0.92, 0, 0),
-      rotation: tilt,
-      shape: sheet,
-    },
-    {
-      id: "sheet_right",
-      label: "Good sheet",
-      color: SHEET,
-      position: onRoof(0.92, 0, 0),
-      rotation: tilt,
-      shape: sheet,
-    },
-    {
-      id: "damaged_sheet",
-      label: "Damaged sheet",
-      color: SHEET,
-      faulty: true,
-      position: onRoof(0, 0, 0),
-      rotation: tilt,
-      shape: sheet,
-      labelAt: [0, 0.3, 0],
-    },
-    {
-      id: "screws",
-      label: "Roof screws",
-      color: "#16202e",
-      position: onRoof(0, 0, 0.045),
-      rotation: tilt,
-      hitSize: [0.9, 0.12, 1.8],
-      labelAt: [0, 0.35, 0],
-      shape: {
-        kind: "rods",
-        radius: 0.035,
-        length: 0.05,
-        points: [
-          [-0.35, 0, -0.8],
-          [0.35, 0, -0.8],
-          [-0.35, 0, 0],
-          [0.35, 0, 0],
-          [-0.35, 0, 0.8],
-          [0.35, 0, 0.8],
-        ],
-      },
-    },
-    {
-      id: "new_sheet",
-      label: "New sheet",
-      color: "#9fb2c8",
-      position: [2.1, 0.5, 0.9],
-      rotation: tilt,
-      shape: sheet,
-      labelAt: [0, 0.3, 0],
-    },
-    {
-      id: "rain",
-      label: "Rain",
-      color: "#5aa9e6",
-      opacity: 0.65,
-      passive: true,
-      hidden: true,
-      position: [0, 2.6, 0],
-      shape: {
-        kind: "rods",
-        radius: 0.01,
-        length: 0.22,
-        points: Array.from({ length: 28 }, (_, i): Vec3 => [
-          ((i * 0.37) % 2.6) - 1.3,
-          ((i * 0.53) % 1.1) - 0.3,
-          ((i * 0.71) % 1.8) - 0.9,
-        ]),
-      },
-    },
-  ],
+  model: "/models/roof.glb",
+  place: "yard",
+  view: look([150, -640, 390], [0, -40, 170]),
+  apartView: look([230, -860, 470], [0, -40, 215]),
+  parts,
   interactions: [
     {
       id: "inspect_sheet",
-      label: "Inspect the sheet",
+      label: "Find the leak",
       type: "tap",
       target: "damaged_sheet",
-      hint: "Look for the sheet that is letting water through.",
-      result: "Found it. The middle sheet is damaged.",
+      hint: "Follow the drips up from the floor to the sheet they come through.",
+      result: "Found it. This sheet has rusted right through.",
     },
     {
-      id: "remove_screws",
-      label: "Remove the screws",
+      id: "undo_cap",
+      label: "Unscrew the ridge cap",
       type: "tap_hold",
-      target: "screws",
-      moves: { screws: [0, 0.06, 2.3] },
-      hint: "Hold the screws on the middle sheet to undo them.",
-      result: "Screws are out and set aside.",
+      target: "cap_screw_2",
+      hint: "The ridge cap covers the top of the sheet. Hold its middle screw to undo it.",
+      result: "Cap screws are out and safe in the dish.",
+      ...undo(CAP_SCREWS),
+      view: CAP,
     },
     {
-      id: "lift_sheet",
-      label: "Lift off the sheet",
+      id: "lift_cap",
+      label: "Lift off the ridge cap",
       type: "tap_hold",
+      target: "ridge_cap_2",
+      hint: "Hold the loose ridge cap to slide it out of the way.",
+      result: "Now you can reach the top screws.",
+      moves: { ridge_cap_2: cm(-122, 0, 306) },
+      view: CAP,
+    },
+    {
+      id: "undo_top",
+      label: "Unscrew the top row",
+      type: "tap_hold",
+      target: "screw_top_2",
+      hint: "Hold the middle screw in the top row of the rusted sheet.",
+      result: "Top row is out.",
+      ...undo(rowScrews("top"), rowWashers("top")),
+      view: TOP,
+    },
+    {
+      id: "undo_middle",
+      label: "Unscrew the middle row",
+      type: "tap_hold",
+      target: "screw_middle_2",
+      hint: "Now the middle row of the same sheet.",
+      result: "Middle row is out.",
+      ...undo(rowScrews("middle"), rowWashers("middle")),
+      view: MIDDLE,
+    },
+    {
+      id: "undo_bottom",
+      label: "Unscrew the bottom row",
+      type: "tap_hold",
+      target: "screw_bottom_2",
+      hint: "Last row, near the gutter.",
+      result: "All nine screws are out. The sheet is loose.",
+      ...undo(rowScrews("bottom"), rowWashers("bottom")),
+      view: BOTTOM,
+    },
+    {
+      id: "remove_sheet",
+      label: "Pull off the rusted sheet",
+      type: "drag",
       target: "damaged_sheet",
-      moves: { damaged_sheet: [-2.1, 0.5, 0.9] },
-      hint: "Hold the damaged sheet to lift it off.",
-      result: "Old sheet is off.",
+      hint: "Drag the rusted sheet off the roof.",
+      result: "Old sheet is down. The timber under it is still good.",
+      moves: { damaged_sheet: cm(-20, -305, 3) },
+      turns: { damaged_sheet: [-22 / 360, 0, 0] },
+      hides: DRIPS,
+      view: SWAP,
     },
     {
       id: "fit_sheet",
@@ -156,26 +151,70 @@ export const roofing: Trade = {
       type: "drag",
       source: "new_sheet",
       target: "damaged_sheet",
-      hint: "Drag the new sheet up to the gap in the roof.",
-      result: "New sheet is in place.",
+      hint: "Drag the new sheet across to the gap in the roof.",
+      result: "New sheet is in place. Its edges lap over the next sheets.",
+      view: SWAP,
     },
     {
-      id: "fix_screws",
-      label: "Fix the screws",
+      id: "fix_bottom",
+      label: "Screw down the bottom row",
       type: "tap_hold",
-      target: "screws",
-      moves: { screws: "home" },
-      hint: "Hold the screws in front of the house to fix them back in.",
-      result: "Sheet is screwed down.",
+      target: "screw_bottom_2",
+      hint: "Hold the marked screw in the dish to put the bottom row back.",
+      result: "Bottom row is tight.",
+      ...redo(rowScrews("bottom"), rowWashers("bottom")),
+      view: BOTTOM,
+    },
+    {
+      id: "fix_middle",
+      label: "Screw down the middle row",
+      type: "tap_hold",
+      target: "screw_middle_2",
+      hint: "Next marked screw in the dish. This one is for the middle row.",
+      result: "Middle row is tight.",
+      ...redo(rowScrews("middle"), rowWashers("middle")),
+      view: MIDDLE,
+    },
+    {
+      id: "fix_top",
+      label: "Screw down the top row",
+      type: "tap_hold",
+      target: "screw_top_2",
+      hint: "Hold the next marked screw in the dish for the top row.",
+      result: "All nine screws are in, each with its rubber washer.",
+      ...redo(rowScrews("top"), rowWashers("top")),
+      view: TOP,
+    },
+    {
+      id: "fit_cap",
+      label: "Put the ridge cap back",
+      type: "tap_hold",
+      target: "ridge_cap_2",
+      hint: "Hold the loose ridge cap to slide it back over the gap.",
+      result: "Ridge is covered again.",
+      moves: { ridge_cap_2: "home" },
+      view: CAP,
+    },
+    {
+      id: "fix_cap",
+      label: "Screw down the ridge cap",
+      type: "tap_hold",
+      target: "cap_screw_2",
+      hint: "Hold the marked screw in the dish to fix the cap down.",
+      result: "Everything is screwed down.",
+      ...redo(CAP_SCREWS),
+      view: CAP,
     },
     {
       id: "water_test",
-      label: "Test with water",
+      label: "Test it in the rain",
       type: "tap",
       target: "new_sheet",
-      shows: ["rain"],
-      hint: "Tap the new sheet to pour water over it.",
-      result: "Water runs off and nothing gets in.",
+      hint: "Tap the new sheet to bring on the rain, then check the room.",
+      result: "Rain runs into the gutter and the room stays dry.",
+      shows: ["rain", "spill"],
+      hides: ["puddle"],
+      view: look([150, -640, 390], [0, -40, 170]),
     },
   ],
 };

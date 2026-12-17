@@ -3,6 +3,7 @@ import type { Part } from "../trades/types";
 
 const DRIP_SECONDS = 1.1;
 const STREAM_SECONDS = 0.35;
+const RAIN_SPEED = 5;
 
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
@@ -15,6 +16,10 @@ export function moveWater(group: Group, part: Part, age: number) {
       // Each drip starts at its own moment, hangs for a bit, then drops.
       const t = (age / DRIP_SECONDS + part.position[0] * 40) % 1;
       group.position.y = -water.distance * Math.max(0, (t - 0.45) / 0.55) ** 2;
+      return;
+    }
+    case "rain": {
+      if (age !== Infinity) group.position.y = -((age * RAIN_SPEED) % water.loop);
       return;
     }
     case "stream": {

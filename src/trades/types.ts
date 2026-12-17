@@ -48,7 +48,9 @@ export type Part = {
     /** Runs down from the part's position. Stops after `seconds`, if given. */
     | { kind: "stream"; seconds?: number }
     /** A water top that rises, and widens to its full size from `from` (0 to 1). */
-    | { kind: "fill"; rise: number; seconds: number; from: number };
+    | { kind: "fill"; rise: number; seconds: number; from: number }
+    /** Falls forever. The streaks repeat every `loop`, so starting again doesn't show. */
+    | { kind: "rain"; loop: number };
 };
 
 export type View = { from: Vec3; at: Vec3 };
@@ -87,8 +89,8 @@ export type Trade = {
   view: View;
   /** Model file. Without one, parts are drawn as placeholder shapes. */
   model?: string;
-  /** Room built in code around the model. */
-  room?: "kitchen";
+  /** Where the job is: sets the light, and what is around the model. */
+  place?: "kitchen" | "yard";
   /** Camera for the pulled-apart view. Trades without it don't offer that view. */
   apartView?: View;
   parts: Part[];

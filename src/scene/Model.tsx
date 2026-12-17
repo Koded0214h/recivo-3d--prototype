@@ -1,7 +1,7 @@
 import { Outlines, useGLTF } from "@react-three/drei";
 import { useThree } from "@react-three/fiber";
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { type Material, type Matrix4, type BufferGeometry, Mesh, type Object3D } from "three";
+import { type BufferGeometry, Euler, type Material, Matrix4, Mesh, type Object3D } from "three";
 import type { Part } from "../trades/types";
 import { ACCENT } from "./colors";
 
@@ -20,6 +20,7 @@ export function ModelProvider({ url, onReady, children }: { url: string; onReady
     void gl.compileAsync(scene, camera).then(() => {
       if (cancelled) return;
       setReady(true);
+      gl.shadowMap.needsUpdate = true;
       onReady();
     });
     return () => {
@@ -44,15 +45,18 @@ export function ModelPiece({ part, active, ghost }: { part: Part; active?: boole
     if (!node) throw new Error(`The model has no object named "${part.id}"`);
     const out: Surface[] = [];
     node.updateWorldMatrix(true, true);
+    // The app places and tilts parts itself, so take the model's own placement back out.
+    const unplace = new Matrix4()
+      .makeRotationFromEuler(new Euler(...(part.rotation ?? [0, 0, 0])))
+      .setPosition(...part.position)
+      .invert();
     node.traverse((child) => {
       if (!(child instanceof Mesh)) return;
-      // The app places parts itself, so take the model's own placement back out.
-      const matrix = child.matrixWorld.clone();
-      const [x, y, z] = part.position;
-      matrix.elements[12] -= x;
-      matrix.elements[13] -= y;
-      matrix.elements[14] -= z;
-      out.push({ geometry: child.geometry, material: child.material, matrix });
+      out.push({
+        geometry: child.geometry,
+        material: child.material,
+        matrix: unplace.clone().multiply(child.matrixWorld),
+      });
     });
     return out;
   }, [node, part]);

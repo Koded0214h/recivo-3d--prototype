@@ -12,7 +12,7 @@ import bpy
 import numpy as np
 from mathutils import Matrix, Vector
 
-SCALE = 0.025  # 1 cm in app units
+SCALE = 0.025  # 1 cm in app units. A bigger job can set kit.SCALE to something smaller.
 TAU = math.tau
 random.seed(7)
 rng = np.random.default_rng(7)
@@ -378,6 +378,46 @@ def plate(outlines, z0, z1, mat, bevel=0.1):
     return from_bmesh(bm, mat).at(z=(z0 + z1) / 2)
 
 
+def patch(rows, mat, uvs):
+    """Open sheet through rows of points. `uvs` has one (u, v) per point."""
+    g = Geo()
+    n = len(rows[0])
+    g.v = [Vector(p) for row in rows for p in row]
+    flat = [uv for row in uvs for uv in row]
+    for i in range(len(rows) - 1):
+        for k in range(n - 1):
+            f = (i * n + k, i * n + k + 1, (i + 1) * n + k + 1, (i + 1) * n + k)
+            g.f.append(f)
+            g.uv.append([flat[j] for j in f])
+            g.m.append(mat)
+    return g
+
+
+def folded(profile, x0, x1, mat, thick=0.1):
+    """Bent metal: a (y, z) line pushed along X, with a little thickness."""
+    n = len(profile)
+    back = []
+    for i, (y, z) in enumerate(profile):
+        a, b = profile[max(i - 1, 0)], profile[min(i + 1, n - 1)]
+        dy, dz = b[0] - a[0], b[1] - a[1]
+        size = math.hypot(dy, dz) or 1
+        back.append((y + dz / size * thick, z - dy / size * thick))
+    loop = list(profile) + back[::-1]
+    run = [0.0]
+    for a, b in zip(loop, loop[1:] + loop[:1]):
+        run.append(run[-1] + math.hypot(b[0] - a[0], b[1] - a[1]))
+    ring = loop + loop[:1]
+    g = patch([[(x, y, z) for y, z in ring] for x in (x0, x1)], mat, [[(x, r) for r in run] for x in (x0, x1)])
+    for x in (x0, x1):
+        for i in range(n - 1):
+            g.v += [Vector((x, *p)) for p in (profile[i], profile[i + 1], back[i + 1], back[i])]
+            k = len(g.v)
+            g.f.append((k - 4, k - 3, k - 2, k - 1))
+            g.uv.append([(0, 0)] * 4)
+            g.m.append(mat)
+    return g
+
+
 def circle(r, x=0, y=0, seg=24):
     return [(x + r * math.cos(TAU * k / seg), y + r * math.sin(TAU * k / seg)) for k in range(seg)]
 
@@ -433,15 +473,17 @@ def group(name):
     GROUPS.append(name)
 
 
-def piece(pid, label, geo, origin, explode=(0, 0, 0), share=None, smooth=35, about=""):
+def piece(pid, label, geo, origin, explode=(0, 0, 0), share=None, smooth=35, about="", tilt=None):
     """Adds one named object. `origin` is its pivot. `explode` is how far it moves in the pulled-apart view.
-    Pieces with the same `share` key reuse one mesh (geo is then given around the origin already)."""
+    Pieces with the same `share` key reuse one mesh (geo is then given around the origin already).
+    `tilt` turns the piece around X, in degrees. Its geo is then given flat, around the origin."""
     origin = Vector(origin)
     if share and share in _shared:
         me = _shared[share]
     else:
-        me = bpy.data.meshes.new(share or pid)
-        shift = Vector() if share else origin
+        # Meshes need names no piece has: a loader names the halves of a two-material mesh "name_1", "name_2".
+        me = bpy.data.meshes.new(f"mesh-{share or pid}")
+        shift = Vector() if share or tilt is not None else origin
         me.from_pydata([(p - shift) * SCALE for p in geo.v], [], geo.f)
         names = list(dict.fromkeys(geo.m))
         for name in names:
@@ -464,6 +506,7 @@ def piece(pid, label, geo, origin, explode=(0, 0, 0), share=None, smooth=35, abo
             _shared[share] = me
     ob = bpy.data.objects.new(pid, me)
     ob.location = origin * SCALE
+    ob.rotation_euler.x = math.radians(tilt or 0)
     bpy.context.collection.objects.link(ob)
     PIECES.append({"id": pid, "label": label, "about": about, "ob": ob, "explode": explode, "group": GROUPS[-1]})
     return ob
@@ -487,8 +530,10 @@ def export(glb, manifest, group_order):
         top = max(c.z for c in corners)
         mid = sum(corners, Vector()) / 8
         row = {"id": p["id"], "label": p["label"], "group": p["group"], "position": to_app(ob.location),
-               "labelAt": to_app((mid.x, mid.y, top + 0.05)), "centre": to_app(mid),
+               "labelAt": to_app((mid.x, mid.y, top + 0.05)), "centre": to_app(ob.matrix_world.to_3x3() @ mid),
                "size": round(max(ob.dimensions), 4)}
+        if ob.rotation_euler.x:
+            row["rotation"] = [round(ob.rotation_euler.x, 5), 0, 0]
         if any(p["explode"]):
             row["apart"] = to_app(Vector(p["explode"]) * SCALE)
         if p["about"]:
