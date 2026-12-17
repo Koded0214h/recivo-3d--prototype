@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/((?!assets/|models/|hdr/|logo\\.svg).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
